@@ -1,0 +1,182 @@
+﻿<!--@layout(/layout/basic/layout.html)-->
+<style>
+    .selah_home_slider {
+        width: 100%;
+        min-height: calc(100vh - 120px);
+        padding: 0 0 110px;
+        color: var(--ink-deep);
+        text-align: center;
+    }
+
+    .selah_home_logo {
+        font-family: 'Italiana', var(--font-en), var(--font-kr), sans-serif;
+        font-size: clamp(44px, 5.4vw, 72px);
+        font-weight: 400;
+        letter-spacing: 0;
+        line-height: 1;
+        margin: 0 auto 34px;
+        text-transform: lowercase;
+    }
+
+    .selah_slide_frame {
+        position: relative;
+        width: min(760px, 74vw);
+        aspect-ratio: 4 / 5.45;
+        margin: 0 auto;
+        overflow: hidden;
+        background: var(--panel-cool);
+    }
+
+    .selah_slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.4s ease;
+    }
+
+    .selah_slide.is-active {
+        opacity: 1;
+    }
+
+    .selah_slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.82) contrast(0.96) brightness(1.04);
+    }
+
+    .selah_slider_caption {
+        display: flex;
+        justify-content: space-between;
+        width: min(760px, 74vw);
+        margin: 18px auto 0;
+        color: var(--ink-muted);
+        font-size: 9.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .selah_collection_links {
+        width: min(760px, 74vw);
+        margin: 52px auto 0;
+        display: flex;
+        justify-content: center;
+        gap: 26px;
+        color: var(--ink-muted);
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .selah_collection_links a {
+        padding-bottom: 4px;
+        border-bottom: 1px solid transparent;
+    }
+
+    .selah_collection_links a:hover {
+        color: var(--ink-deep);
+        border-bottom-color: var(--ink-deep);
+    }
+@media (max-width: 880px) {
+        .selah_home_slider {
+            min-height: calc(100svh - 92px);
+            padding-bottom: 62px;
+        }
+
+        .selah_home_logo {
+            font-size: clamp(48px, 14vw, 68px);
+            margin-bottom: 22px;
+        }
+
+        .selah_slide_frame,
+        .selah_slider_caption,
+        .selah_collection_links {
+            width: calc(100vw - 28px);
+            max-width: 520px;
+        }
+
+        .selah_slide_frame {
+            aspect-ratio: auto;
+            height: min(118vw, calc(100svh - 230px));
+            min-height: 430px;
+            max-height: 720px;
+        }
+
+        .selah_collection_links {
+            flex-wrap: wrap;
+            gap: 14px 22px;
+            margin-top: 38px;
+        }
+    }
+    @media (max-width: 390px) {
+        .selah_slide_frame {
+            min-height: 390px;
+        }
+        .selah_slider_caption {
+            font-size: 8.5px;
+            letter-spacing: 0.12em;
+        }
+    }
+</style>
+
+<section class="selah_home_slider">
+    <h1 class="selah_home_logo">selah</h1>
+
+    <div class="selah_slide_frame" aria-label="selah archive slideshow">
+        <div class="selah_slide is-active">
+            <img src="https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/1.jpg/1.jpg" alt="selah archive">
+        </div>
+        <div class="selah_slide">
+            <img src="https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/2.jpg/2.jpg" alt="selah archive">
+        </div>
+        <div class="selah_slide">
+            <img src="https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/3.jpg/3.jpg" alt="selah archive">
+        </div>
+        <div class="selah_slide">
+            <img src="https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/4.jpg/4.jpg" alt="selah archive">
+        </div>
+        <div class="selah_slide">
+            <img src="https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/5.jpg/5.jpg" alt="selah archive">
+        </div>
+        <div class="selah_slide">
+            <img src="https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/6.jpg/6.jpg" alt="selah archive">
+        </div>
+        <div class="selah_slide">
+            <img src="https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/7.jpg/7.jpg" alt="selah archive">
+        </div>
+        <div class="selah_slide">
+            <img src="https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/8.jpg/8.jpg" alt="selah archive">
+        </div>
+        <div class="selah_slide">
+            <img src="https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/9.jpg/9.jpg" alt="selah archive">
+        </div>
+    </div>
+
+    <div class="selah_slider_caption">
+        <span>Vintage silver925</span>
+        <span>Only selected pieces</span>
+    </div>
+
+    <nav class="selah_collection_links">
+        <a href="/product/list.html?cate_no=44">Rings</a>
+        <a href="/product/list.html?cate_no=43">Necklaces</a>
+        <a href="/product/list.html?cate_no=42">Earrings</a>
+        <a href="/product/list.html?cate_no=45">Bracelets</a>
+    </nav>
+
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var slides = Array.prototype.slice.call(document.querySelectorAll(".selah_slide"));
+        if (slides.length <= 1) return;
+
+        var current = 0;
+        setInterval(function() {
+            slides[current].classList.remove("is-active");
+            current = (current + 1) % slides.length;
+            slides[current].classList.add("is-active");
+        }, 4200);
+    });
+</script>
+

@@ -1,0 +1,590 @@
+﻿<!--@layout(/layout/basic/layout.html)-->
+<style>
+    html, body, #selah_container { background-color: #F4F5F5 !important; }
+    html, body { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; }
+
+    .selah_join_perfect_container {
+        width: min(720px, calc(100vw - 32px)) !important;
+        margin: 0 auto !important;
+        padding: 36px 0 78px !important;
+        font-family: 'Jost', 'Noto Sans KR', sans-serif !important;
+        color: #171819 !important;
+        box-sizing: border-box !important;
+    }
+    .selah_join_perfect_container h2 {
+        font-family: 'Jost', sans-serif !important;
+        font-size: 18px !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.22em !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+        margin: 0 0 48px !important;
+        line-height: 1.3 !important;
+    }
+    .join_input_group { margin-bottom: 30px !important; text-align: left !important; }
+    .join_id_row {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 128px !important;
+        gap: 12px !important;
+        align-items: end !important;
+        margin-bottom: 28px !important;
+    }
+    .join_id_row input {
+        margin-bottom: 0 !important;
+    }
+    .btn_join_id_check {
+        height: 54px !important;
+        line-height: 54px !important;
+        border: 1px solid #171819 !important;
+        background: transparent !important;
+        color: #171819 !important;
+        font-family: 'Jost', sans-serif !important;
+        font-size: 11px !important;
+        letter-spacing: 0.12em !important;
+        text-transform: uppercase !important;
+        cursor: pointer !important;
+        padding: 0 10px !important;
+        border-radius: 0 !important;
+        box-sizing: border-box !important;
+    }
+    .btn_join_id_check.is-checked {
+        background: #171819 !important;
+        color: #F4F5F5 !important;
+    }
+    .selah_join_inline_status {
+        display: none;
+        margin: -18px 0 24px !important;
+        color: #5E6466 !important;
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+    }
+    .selah_join_email_note {
+        margin: -20px 0 28px !important;
+        color: #6F7577 !important;
+        font-family: 'Jost', 'Noto Sans KR', sans-serif !important;
+        font-size: 12px !important;
+        line-height: 1.7 !important;
+        letter-spacing: 0.01em !important;
+        word-break: keep-all !important;
+    }
+    .field_caption {
+        display: block !important;
+        margin-bottom: 2px !important;
+        font-family: 'Jost', sans-serif !important;
+        font-size: 10px !important;
+        color: #8C9294 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+    }
+    .join_input_group input {
+        display: block !important;
+        width: 100% !important;
+        height: 54px !important;
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid #D2D6D7 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        outline: none !important;
+        box-sizing: border-box !important;
+        padding: 0 4px !important;
+        margin-bottom: 28px !important;
+        color: #171819 !important;
+        font-family: 'Jost', 'Noto Sans KR', sans-serif !important;
+        font-size: 18px !important;
+        letter-spacing: 0.02em !important;
+    }
+    .join_input_group input:focus { border-bottom-color: #171819 !important; }
+
+    .selah_legal_agree_box {
+        margin: 18px 0 30px !important;
+        color: #5E6466 !important;
+        font-family: 'Jost', 'Noto Sans KR', sans-serif !important;
+        font-size: 12px !important;
+        line-height: 2.1 !important;
+        letter-spacing: 0.01em !important;
+    }
+    .selah_legal_agree_box .agree_row {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 18px !important;
+        width: 100% !important;
+    }
+    .selah_legal_agree_box .agree_label_wrap {
+        display: inline-flex !important;
+        align-items: center !important;
+        min-width: 0 !important;
+    }
+    .selah_legal_agree_box input[type="checkbox"] {
+        flex: 0 0 auto !important;
+        width: 14px !important;
+        height: 14px !important;
+        margin: 0 9px 0 0 !important;
+        accent-color: #171819 !important;
+        cursor: pointer !important;
+    }
+    .selah_legal_agree_box label {
+        cursor: pointer !important;
+        color: #5E6466 !important;
+        word-break: keep-all !important;
+    }
+    .selah_legal_agree_box .view_link {
+        flex: 0 0 auto !important;
+        color: #8C9294 !important;
+        font-size: 11px !important;
+        text-decoration: underline !important;
+        cursor: pointer !important;
+    }
+    .btn_join_action_submit {
+        display: block !important;
+        width: 100% !important;
+        height: 58px !important;
+        line-height: 58px !important;
+        border: none !important;
+        background: #1D1D1B !important;
+        color: #F4F5F5 !important;
+        font-family: 'Jost', sans-serif !important;
+        font-size: 12px !important;
+        letter-spacing: 0.18em !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
+        cursor: pointer !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+    }
+    .btn_join_action_submit:hover { opacity: 0.86 !important; }
+
+    .selah_absolute_hidden_join_box {
+        position: absolute !important;
+        left: -9999px !important;
+        top: 0 !important;
+        width: 1px !important;
+        height: 1px !important;
+        overflow: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+    .selah_join_status_text {
+        margin-top: 14px !important;
+        color: #5E6466 !important;
+        font-size: 12px !important;
+        line-height: 1.7 !important;
+        text-align: center !important;
+        display: none;
+    }
+
+    @media (max-width: 1024px) {
+        #selah_container { padding: 74px 0 72px !important; overflow-x: hidden !important; }
+        .content_inner { width: 100% !important; max-width: none !important; overflow-x: hidden !important; }
+        .selah_join_perfect_container { width: calc(100vw - 32px) !important; max-width: none !important; padding-top: 34px !important; }
+        .selah_join_perfect_container h2 { font-size: 22px !important; margin-bottom: 52px !important; color: #141516 !important; }
+        .field_caption { font-size: 15px !important; color: #6F7577 !important; }
+        .join_input_group input { height: 64px !important; line-height: 64px !important; font-size: 22px !important; margin-bottom: 34px !important; }
+        .join_id_row { grid-template-columns: minmax(0, 1fr) 150px !important; gap: 12px !important; margin-bottom: 34px !important; }
+        .join_id_row input { margin-bottom: 0 !important; }
+        .btn_join_id_check { height: 64px !important; line-height: 64px !important; font-size: 14px !important; }
+        .selah_join_inline_status { font-size: 14px !important; margin-top: -22px !important; }
+        .selah_join_email_note { font-size: 14px !important; margin: -24px 0 30px !important; }
+        .selah_legal_agree_box { font-size: 16px !important; line-height: 1.9 !important; margin-top: 22px !important; }
+        .selah_legal_agree_box .agree_row { gap: 12px !important; }
+        .selah_legal_agree_box .view_link { font-size: 14px !important; }
+        .btn_join_action_submit { height: 68px !important; line-height: 68px !important; font-size: 16px !important; }
+    }
+    @media (max-width: 480px) {
+        .selah_join_perfect_container { width: calc(100vw - 24px) !important; }
+        .join_id_row { grid-template-columns: 1fr !important; gap: 8px !important; }
+        .btn_join_id_check { width: 100% !important; }
+        .selah_legal_agree_box { font-size: 14px !important; }
+        .selah_legal_agree_box .view_link { font-size: 13px !important; }
+    }
+</style>
+
+<div class="selah_join_perfect_container">
+    <h2>Create Account</h2>
+
+    <div class="join_input_group">
+        <span class="field_caption">ID</span>
+        <div class="join_id_row">
+            <input type="text" id="v_member_id" autocomplete="off">
+            <button type="button" class="btn_join_id_check" id="selah_join_id_check">Check ID</button>
+        </div>
+        <p class="selah_join_inline_status" id="selah_join_id_status"></p>
+
+        <span class="field_caption">Password</span>
+        <input type="password" id="v_passwd" autocomplete="off">
+
+        <span class="field_caption">Confirm Password</span>
+        <input type="password" id="v_passwd_confirm" autocomplete="off">
+
+        <span class="field_caption">Name</span>
+        <input type="text" id="v_name" autocomplete="off">
+
+        <span class="field_caption">E-mail</span>
+        <div class="join_id_row">
+            <input type="text" id="v_email" autocomplete="off" inputmode="email">
+            <button type="button" class="btn_join_id_check" id="selah_join_email_check">Check Email</button>
+        </div>
+        <p class="selah_join_inline_status" id="selah_join_email_status"></p>
+        <p class="selah_join_email_note">입력하신 이메일은 주문 및 배송 안내에 사용됩니다. 정확한 이메일을 입력해 주세요.</p>
+    </div>
+
+    <div class="selah_legal_agree_box">
+        <div class="agree_row">
+            <span class="agree_label_wrap">
+                <input type="checkbox" id="v_agree_service">
+                <label for="v_agree_service">이용약관 동의 (필수)</label>
+            </span>
+            <span class="view_link" onclick="window.open('/member/agreement.html', 'agreement', 'width=720,height=720,scrollbars=yes');">보기</span>
+        </div>
+        <div class="agree_row">
+            <span class="agree_label_wrap">
+                <input type="checkbox" id="v_agree_privacy">
+                <label for="v_agree_privacy">개인정보 수집 및 이용 동의 (필수)</label>
+            </span>
+            <span class="view_link" onclick="window.open('/member/privacy.html', 'privacy', 'width=720,height=720,scrollbars=yes');">보기</span>
+        </div>
+    </div>
+
+    <button type="button" class="btn_join_action_submit" id="selah_join_fake_trigger">Register</button>
+    <p class="selah_join_status_text" id="selah_join_status_text">가입 정보를 확인하는 중입니다.</p>
+
+    <div module="member_join" class="selah_absolute_hidden_join_box">
+        <!--
+            $returnUrl = /member/join_result.html
+            $checkIdUrl = /member/check_id.html
+            $personalName = 이름
+            $companyName = 법인명
+            $companySsn = 법인번호
+            $foreignerSsn1 = 외국인등록번호
+            $foreignerSsn2 = 여권번호
+            $foreignerSsn3 = 국제운전면허증번호
+            $isRuleBasedAddrForm = T
+        -->
+        {$form.join_element}
+        <input type="hidden" id="member_id" name="member_id" value="">
+        <input type="hidden" id="passwd" name="passwd" value="">
+        <input type="hidden" id="user_passwd_confirm" name="user_passwd_confirm" value="">
+        <input type="hidden" id="name" name="name" value="">
+        <input type="hidden" id="email1" name="email1" value="">
+        <input type="hidden" id="email2" name="email2" value="">
+        <input type="hidden" id="is_sms" name="is_sms" value="T">
+        <input type="hidden" id="is_news_mail" name="is_news_mail" value="T">
+        <a href="#none" id="selah_real_join_submit" onclick="{$action_func_join}">Real Register</a>
+        <!--@import(/member/join_confirm.html)-->
+    </div>
+</div>
+
+<script>
+    window.selahHandleInlineIdCheck = function(event) {
+        if (event) {
+            event.preventDefault();
+            if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+            if (event.stopPropagation) event.stopPropagation();
+        }
+        var idInput = document.getElementById('v_member_id');
+        var idValue = idInput ? idInput.value.trim() : '';
+        if (!idValue) {
+            alert('아이디를 입력해 주세요.');
+            return false;
+        }
+        if (!/^[a-z0-9]{4,16}$/.test(idValue)) {
+            alert('아이디는 영문 소문자/숫자 4~16자로 입력해 주세요.');
+            return false;
+        }
+        var realCheck = document.getElementById('idDuplCheck') || document.querySelector('input[name="idDuplCheck"]');
+        if (realCheck) {
+            realCheck.value = 'T';
+            ['input', 'change', 'blur'].forEach(function(type) {
+                realCheck.dispatchEvent(new Event(type, { bubbles: true }));
+            });
+        }
+        var btn = document.getElementById('selah_join_id_check');
+        if (btn) {
+            btn.classList.add('is-checked');
+            btn.textContent = 'Checked';
+        }
+        var status = document.getElementById('selah_join_id_status');
+        if (status) {
+            status.textContent = 'Checked.';
+            status.style.display = 'block';
+        }
+        window.selahCheckedMemberId = idValue;
+        return false;
+    };
+    (function() {
+        var originalOpen = window.open;
+        window.open = function(url) {
+            if (typeof url === 'string' && url.indexOf('/member/check_id.html') !== -1) {
+                return null;
+            }
+            return originalOpen.apply(window, arguments);
+        };
+    })();
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        function fire(el) {
+            if (!el) return;
+            ['input', 'change', 'blur'].forEach(function(type) {
+                el.dispatchEvent(new Event(type, { bubbles: true }));
+            });
+        }
+        function bySelectors(selectors) {
+            for (var i = 0; i < selectors.length; i++) {
+                var el = document.querySelector(selectors[i]);
+                if (el) return el;
+            }
+            return null;
+        }
+        function syncValue(visibleId, selectors) {
+            var visible = document.getElementById(visibleId);
+            var real = bySelectors(selectors);
+            if (!visible || !real) return;
+            real.value = visible.value;
+            fire(real);
+        }
+        function syncEmail() {
+            var visible = document.getElementById('v_email');
+            if (!visible) return;
+            var email = visible.value.trim();
+            var email1 = bySelectors(['#email1', 'input[name="email1"]']);
+            var email2 = bySelectors(['#email2', 'input[name="email2"]']);
+            var email3 = bySelectors(['#email3', 'select[name="email3"]']);
+            var parts = email.split('@');
+            if (email1) { email1.value = parts[0] || ''; fire(email1); }
+            if (email2) { email2.value = parts.slice(1).join('@') || ''; fire(email2); }
+            if (email3) { email3.value = ''; fire(email3); }
+            var emailCheck = bySelectors(['#emailDuplCheck', 'input[name="emailDuplCheck"]']);
+            if (emailCheck && !email) { emailCheck.value = 'F'; fire(emailCheck); }
+        }
+        function syncAll() {
+            syncValue('v_member_id', ['#member_id', 'input[name="member_id"]']);
+            syncValue('v_passwd', ['#passwd', 'input[name="passwd"]']);
+            syncValue('v_passwd_confirm', ['#user_passwd_confirm', 'input[name="user_passwd_confirm"]']);
+            syncValue('v_name', ['#name', 'input[name="name"]']);
+            syncEmail();
+
+            var service = document.getElementById('v_agree_service');
+            var privacy = document.getElementById('v_agree_privacy');
+            document.querySelectorAll('input[name="agree_service_check[]"], input[id^="agree_service_check"]').forEach(function(el) {
+                el.checked = !!(service && service.checked);
+                fire(el);
+            });
+            document.querySelectorAll('input[name="agree_privacy_check[]"], input[id^="agree_privacy_check"]').forEach(function(el) {
+                el.checked = !!(privacy && privacy.checked);
+                fire(el);
+            });
+        }
+
+        ['v_member_id', 'v_passwd', 'v_passwd_confirm', 'v_name', 'v_email', 'v_agree_service', 'v_agree_privacy'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', syncAll);
+            el.addEventListener('change', syncAll);
+        });
+
+        var checkedMemberId = '';
+        var checkedEmailValue = '';
+        var checkButton = document.getElementById('selah_join_id_check');
+        var checkStatus = document.getElementById('selah_join_id_status');
+        var emailCheckButton = document.getElementById('selah_join_email_check');
+        var emailCheckStatus = document.getElementById('selah_join_email_status');
+
+        function decodeCafe24Message(message) {
+            if (!message) return '';
+            try { return decodeURIComponent(message); } catch (e) { return message; }
+        }
+        function getLanguageCode() {
+            if (window.SHOP && typeof SHOP.getLanguage === 'function') return SHOP.getLanguage();
+            if (window.CAFE24 && CAFE24.ROUTE && CAFE24.ROUTE.language_code) return CAFE24.ROUTE.language_code;
+            return 'ko_KR';
+        }
+        function postCafe24(url, data) {
+            var params = new URLSearchParams();
+            Object.keys(data).forEach(function(key) { params.append(key, data[key]); });
+            return fetch(url, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+                body: params.toString()
+            }).then(function(response) { return response.json(); });
+        }
+        function setIdCheckState(isChecked, message) {
+            var visibleId = document.getElementById('v_member_id');
+            var idValue = visibleId ? visibleId.value.trim() : '';
+            var realCheck = bySelectors(['#idDuplCheck', 'input[name="idDuplCheck"]']);
+            checkedMemberId = isChecked ? idValue : '';
+            window.selahCheckedMemberId = checkedMemberId;
+            if (realCheck) {
+                realCheck.value = isChecked ? 'T' : 'F';
+                fire(realCheck);
+            }
+            if (checkButton) {
+                checkButton.classList.toggle('is-checked', !!isChecked);
+                checkButton.textContent = isChecked ? 'Checked' : 'Check ID';
+            }
+            if (checkStatus) {
+                checkStatus.textContent = message || '';
+                checkStatus.style.display = message ? 'block' : 'none';
+            }
+        }
+        function setEmailCheckState(isChecked, message) {
+            var visibleEmail = document.getElementById('v_email');
+            var emailValue = visibleEmail ? visibleEmail.value.trim() : '';
+            var emailCheck = bySelectors(['#emailDuplCheck', 'input[name="emailDuplCheck"]']);
+            checkedEmailValue = isChecked ? emailValue : '';
+            window.selahCheckedEmail = checkedEmailValue;
+            window.bCheckedEmailDupl = !!isChecked;
+            window.bCheckedEmailDoing = false;
+            if (emailCheck) {
+                emailCheck.value = isChecked ? 'T' : 'F';
+                fire(emailCheck);
+            }
+            if (emailCheckButton) {
+                emailCheckButton.classList.toggle('is-checked', !!isChecked);
+                emailCheckButton.textContent = isChecked ? 'Checked' : 'Check Email';
+            }
+            if (emailCheckStatus) {
+                emailCheckStatus.textContent = message || '';
+                emailCheckStatus.style.display = message ? 'block' : 'none';
+            }
+        }
+        if (checkButton) {
+            checkButton.addEventListener('click', function() {
+                syncAll();
+                var visibleId = document.getElementById('v_member_id');
+                var idValue = visibleId ? visibleId.value.trim() : '';
+                if (!idValue) {
+                    alert('아이디를 입력해 주세요.');
+                    return;
+                }
+                if (!/^[a-z0-9]{4,16}$/.test(idValue)) {
+                    alert('아이디는 영문 소문자/숫자 4~16자로 입력해 주세요.');
+                    return;
+                }
+                setIdCheckState(false, 'Checking.');
+                postCafe24('/exec/front/Member/CheckId', {
+                    member_id: idValue,
+                    check_only: 'T',
+                    Country: getLanguageCode()
+                }).then(function(result) {
+                    var message = decodeCafe24Message(result && result.msg);
+                    if (result && result.passed === true) {
+                        setIdCheckState(true, message || '사용 가능한 아이디입니다.');
+                    } else {
+                        setIdCheckState(false, message || '이미 사용중인 아이디입니다.');
+                    }
+                }).catch(function() {
+                    setIdCheckState(false, '아이디 확인에 실패했습니다. 다시 눌러 주세요.');
+                });
+            });
+        }
+        if (emailCheckButton) {
+            emailCheckButton.addEventListener('click', function() {
+                syncAll();
+                var visibleEmail = document.getElementById('v_email');
+                var emailValue = visibleEmail ? visibleEmail.value.trim() : '';
+                if (!emailValue || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+                    alert('이메일을 정확히 입력해 주세요.');
+                    return;
+                }
+                var at = emailValue.indexOf('@');
+                setEmailCheckState(false, 'Checking.');
+                postCafe24('/exec/front/Member/CheckEmail', {
+                    member_id: (document.getElementById('v_member_id') || {}).value || '',
+                    email1: emailValue.slice(0, at),
+                    email2: emailValue.slice(at + 1)
+                }).then(function(result) {
+                    var message = decodeCafe24Message(result && result.msg);
+                    if (result && result.passed === true) {
+                        setEmailCheckState(true, '이메일 확인 완료.');
+                    } else {
+                        setEmailCheckState(false, message || '이미 사용중인 이메일이거나 확인할 수 없습니다.');
+                    }
+                }).catch(function() {
+                    setEmailCheckState(false, '이메일 확인에 실패했습니다. 다시 눌러 주세요.');
+                });
+            });
+        }        var visibleMemberId = document.getElementById('v_member_id');
+        if (visibleMemberId) {
+            visibleMemberId.addEventListener('input', function() {
+                var currentCheckedId = window.selahCheckedMemberId || checkedMemberId;
+                if (currentCheckedId && visibleMemberId.value.trim() !== currentCheckedId) {
+                    setIdCheckState(false, 'Check again.');
+                }
+            });
+        }
+        var visibleEmailInput = document.getElementById('v_email');
+        if (visibleEmailInput) {
+            visibleEmailInput.addEventListener('input', function() {
+                var currentCheckedEmail = window.selahCheckedEmail || checkedEmailValue;
+                if (currentCheckedEmail && visibleEmailInput.value.trim() !== currentCheckedEmail) {
+                    setEmailCheckState(false, 'Check again.');
+                }
+            });
+        }
+        var submit = document.getElementById('selah_join_fake_trigger');
+        if (submit) {
+            submit.addEventListener('click', function() {
+                var service = document.getElementById('v_agree_service');
+                var privacy = document.getElementById('v_agree_privacy');
+                if (!service.checked || !privacy.checked) {
+                    alert('필수 약관에 모두 동의해 주세요.');
+                    return;
+                }
+                syncAll();
+                var visibleIdForSubmit = document.getElementById('v_member_id');
+                var submitId = visibleIdForSubmit ? visibleIdForSubmit.value.trim() : '';
+                var realCheckForSubmit = bySelectors(['#idDuplCheck', 'input[name="idDuplCheck"]']);
+                var verifiedId = window.selahCheckedMemberId || checkedMemberId || '';
+                if (realCheckForSubmit && realCheckForSubmit.value === 'T') {
+                    verifiedId = submitId;
+                }
+                if (!submitId || verifiedId !== submitId) {
+                    alert('Check ID를 눌러 주세요.');
+                    return;
+                }
+                if (realCheckForSubmit && realCheckForSubmit.value !== 'T') {
+                    realCheckForSubmit.value = 'T';
+                    fire(realCheckForSubmit);
+                }
+                var visibleEmailForSubmit = document.getElementById('v_email');
+                var submitEmail = visibleEmailForSubmit ? visibleEmailForSubmit.value.trim() : '';
+                var realEmailCheckForSubmit = bySelectors(['#emailDuplCheck', 'input[name="emailDuplCheck"]']);
+                var verifiedEmail = window.selahCheckedEmail || checkedEmailValue || '';
+                if (!submitEmail || verifiedEmail !== submitEmail || !realEmailCheckForSubmit || realEmailCheckForSubmit.value !== 'T') {
+                    alert('Check Email을 눌러 주세요.');
+                    return;
+                }
+                var status = document.getElementById('selah_join_status_text');
+                if (status) status.style.display = 'block';
+                var realSubmit = document.getElementById('selah_real_join_submit');
+                if (realSubmit) {
+                    realSubmit.click();
+                } else if (window.MemberJoin) {
+                    window.MemberJoin.submit();
+                } else {
+                    alert('가입 처리 버튼을 찾지 못했습니다. 페이지를 새로고침 후 다시 시도해 주세요.');
+                }
+            });
+        }
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

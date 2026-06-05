@@ -1,0 +1,226 @@
+﻿<!--@layout(/layout/basic/layout.html)-->
+<style id="selah_account_details_style">
+html, body, #selah_container { background:#F4F5F5 !important; }
+.path, .titleArea, .required { display:none !important; }
+.selah_account_details {
+    width:min(780px, calc(100vw - 48px));
+    margin:0 auto 90px;
+    font-family:'Jost','Noto Sans KR',sans-serif;
+    color:#171819;
+    letter-spacing:0;
+}
+.selah_account_details h2 {
+    margin:0 0 46px;
+    text-align:center;
+    font-family:'Jost',sans-serif;
+    font-size:18px;
+    font-weight:400;
+    line-height:1.4;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+}
+.account_fields { border-top:1px solid #D4D8D9; }
+.account_field {
+    display:grid;
+    grid-template-columns:160px minmax(0,1fr);
+    gap:24px;
+    align-items:center;
+    min-height:70px;
+    padding:14px 0;
+    border-bottom:1px solid #D4D8D9;
+}
+.account_field label {
+    font-size:11px;
+    font-weight:300;
+    line-height:1.5;
+    letter-spacing:0.04em;
+    color:#73797B;
+}
+.account_field .field_body { min-width:0; font-size:14px; color:#171819; }
+.account_field input:not([type="checkbox"]):not([type="radio"]),
+.account_field select,
+.account_field textarea {
+    width:100% !important;
+    max-width:100% !important;
+    min-height:46px !important;
+    height:46px !important;
+    padding:0 2px !important;
+    border:0 !important;
+    border-bottom:1px solid #BBC2C4 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    color:#171819 !important;
+    font-family:'Jost','Noto Sans KR',sans-serif !important;
+    font-size:15px !important;
+    line-height:46px !important;
+    outline:none !important;
+    box-sizing:border-box !important;
+}
+.account_field input:focus,
+.account_field select:focus,
+.account_field textarea:focus { border-bottom-color:#171819 !important; }
+.account_field input[type="checkbox"], .account_field input[type="radio"] { accent-color:#171819; margin-right:6px; }
+.account_address .field_body { display:grid; grid-template-columns:minmax(0,1fr) 118px; gap:10px 12px; align-items:center; }
+.account_address input { grid-column:1 / -1; }
+.account_address input:first-of-type { grid-column:1; }
+.account_address a, .account_address button, .account_address input[type="button"] {
+    grid-column:2;
+    min-width:118px !important;
+    height:46px !important;
+    border:1px solid #171819 !important;
+    background:transparent !important;
+    color:#171819 !important;
+    font-size:11px !important;
+    letter-spacing:0.08em !important;
+    text-align:center !important;
+    line-height:44px !important;
+    padding:0 12px !important;
+    box-sizing:border-box !important;
+    text-decoration:none !important;
+}
+.account_mobile .field_body { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.account_mobile select { width:96px !important; flex:0 0 96px; }
+.account_mobile input { width:120px !important; flex:1 1 120px; }
+.account_phone_shadow { position:absolute !important; left:-9999px !important; width:1px !important; height:1px !important; overflow:hidden !important; opacity:0 !important; }
+.account_opt .field_body { display:flex; gap:18px; flex-wrap:wrap; color:#555B5D; font-size:13px; }
+.account_actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:34px; }
+.account_actions a {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:56px;
+    border:1px solid #171819;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    box-sizing:border-box;
+}
+.account_submit { background:#171819; color:#F4F5F5; }
+.account_cancel { background:transparent; color:#171819; }
+.account_leave { grid-column:1 / -1; height:auto !important; margin-top:10px; border:0 !important; color:#8A8F91; font-size:11px !important; text-decoration:underline; }
+.account_help { margin-top:10px; color:#8A8F91; font-size:12px; line-height:1.7; }
+@media (max-width:720px) {
+    .selah_account_details { width:calc(100vw - 32px) !important; margin-bottom:84px; }
+    .selah_account_details h2 { margin-bottom:38px; font-size:20px; }
+    .account_field { display:block; min-height:0; padding:22px 0; }
+    .account_field label { display:block; margin-bottom:9px; font-size:13px; color:#646B6D; }
+    .account_field .field_body { font-size:18px; }
+    .account_field input:not([type="checkbox"]):not([type="radio"]),
+    .account_field select,
+    .account_field textarea { min-height:56px !important; height:56px !important; font-size:18px !important; line-height:56px !important; }
+    .account_address .field_body { grid-template-columns:1fr; }
+    .account_address input:first-of-type, .account_address a, .account_address button, .account_address input[type="button"] { grid-column:1; width:100% !important; }
+    .account_mobile .field_body { display:grid; grid-template-columns:96px 1fr 1fr; gap:8px; }
+    .account_mobile select, .account_mobile input { width:100% !important; flex:none; }
+    .account_actions { grid-template-columns:1fr; }
+    .account_actions a { height:60px; font-size:13px; }
+}
+</style>
+
+<div module="member_edit" class="selah_account_details">
+    <!--
+        $login_page = /member/login.html
+        $isRuleBasedAddrForm = T
+    -->
+    <!--@css(/css/module/member/edit.css)-->
+    <!--@js(/js/module/member/join.js)-->
+    <h2>Account Details</h2>
+    <div class="account_fields">
+        <div class="account_field {$display_use_id|display}">
+            <label>아이디</label>
+            <div class="field_body">{$form.member_id}</div>
+        </div>
+        <div class="account_field">
+            <label>현재 비밀번호</label>
+            <div class="field_body">{$form.passwd}</div>
+        </div>
+        <div class="account_field {$display_is_none_certification|display}">
+            <label>현재 비밀번호 확인</label>
+            <div class="field_body">{$form.user_passwd_confirm}</div>
+        </div>
+        <div class="account_field {$display_is_certification|display}">
+            <label>새 비밀번호</label>
+            <div class="field_body">{$form.new_passwd}</div>
+        </div>
+        <div class="account_field {$display_is_certification|display}">
+            <label>새 비밀번호 확인</label>
+            <div class="field_body">{$form.new_passwd_confirm}</div>
+        </div>
+        <div class="account_field {$display_name|display}">
+            <label>이름</label>
+            <div class="field_body">{$form.name}</div>
+        </div>
+        <div class="account_field account_address {$display_addr|display}">
+            <label>주소</label>
+            <div class="field_body">{$form.address}</div>
+        </div>
+        <div class="account_field account_mobile {$display_mobile|display}">
+            <label>휴대전화</label>
+            <div class="field_body">{$form.mobile}</div>
+        </div>
+        <div class="account_field account_phone_shadow {$display_phone|display}" aria-hidden="true">
+            <label>일반전화</label>
+            <div class="field_body">{$form.phone}</div>
+        </div>
+        <div class="account_field emailCheck">
+            <label>이메일</label>
+            <div class="field_body">{$form.email}<p class="account_help">주문 및 배송 안내에 사용됩니다. 정확한 이메일을 입력해 주세요.</p></div>
+        </div>
+        <div class="account_field account_opt {$display_is_sms|display}">
+            <label>SMS 수신</label>
+            <div class="field_body">{$form.is_sms}</div>
+        </div>
+        <div class="account_field account_opt {$display_is_news_mail|display}">
+            <label>이메일 수신</label>
+            <div class="field_body">{$form.is_news_mail}</div>
+        </div>
+        <div class="account_field account_opt {$display_is_lifetime|display}">
+            <label>평생회원</label>
+            <div class="field_body">{$form.is_lifetime}</div>
+        </div>
+    </div>
+    <div class="account_actions">
+        <a href="#none" class="account_submit" onclick="{$action_func_join}">수정 완료</a>
+        <a href="/myshop/index.html" class="account_cancel">취소</a>
+        <a href="#none" class="account_leave" onclick="{$action_func_del}">회원탈퇴</a>
+    </div>
+</div>
+
+<script>
+(function(){
+    function text(el, value){ if(el) el.textContent = value; }
+    function normalizeAddress(){
+        document.querySelectorAll('.account_address a, .account_address button, .account_address input[type="button"]').forEach(function(btn){
+            text(btn, '주소 검색');
+            if(btn.tagName === 'INPUT') btn.value = '주소 검색';
+        });
+        var inputs = Array.prototype.slice.call(document.querySelectorAll('.account_address input'));
+        inputs.forEach(function(input, index){
+            if(index === 0) input.placeholder = '우편번호';
+            if(index === 1) input.placeholder = '기본주소';
+            if(index === 2) input.placeholder = '상세주소';
+        });
+    }
+    function syncPhone(){
+        var mobileSelect = document.querySelector('.account_mobile select');
+        var mobileInputs = Array.prototype.slice.call(document.querySelectorAll('.account_mobile input'));
+        var phoneSelect = document.querySelector('.account_phone_shadow select');
+        var phoneInputs = Array.prototype.slice.call(document.querySelectorAll('.account_phone_shadow input'));
+        if(phoneSelect && mobileSelect) phoneSelect.value = mobileSelect.value || '010';
+        phoneInputs.forEach(function(input, i){ if(mobileInputs[i]) input.value = mobileInputs[i].value; });
+    }
+    function cleanLabels(){
+        document.querySelectorAll('.selah_account_details br').forEach(function(br){ br.remove(); });
+        document.querySelectorAll('.selah_account_details img').forEach(function(img){ if((img.alt||'').indexOf('필수') > -1) img.remove(); });
+        document.querySelectorAll('.selah_account_details input[type="button"], .selah_account_details button, .selah_account_details a').forEach(function(el){
+            var t = (el.textContent || el.value || '').trim();
+            if(/[�]/.test(t) && !el.closest('.account_address')) { el.style.display = 'none'; }
+        });
+    }
+    document.addEventListener('DOMContentLoaded', function(){ normalizeAddress(); cleanLabels(); syncPhone(); });
+    document.addEventListener('input', syncPhone, true);
+    document.addEventListener('change', syncPhone, true);
+    document.addEventListener('click', function(e){ if(e.target.closest('.account_submit')) syncPhone(); }, true);
+})();
+</script>
