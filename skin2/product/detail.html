@@ -310,6 +310,13 @@
         }
     }
 </style>
+<style id="selah_detail_mobile_gallery_qty_20260606">
+@media (max-width:768px) {
+    .product_detail_container { padding:0 16px 86px !important; }
+    .detail_thumb_strip { display:flex !important; flex-wrap:nowrap !important; gap:8px !important; overflow-x:auto !important; min-height:56px !important; padding:0 !important; }
+    .detail_thumb_button { width:56px !important; height:56px !important; min-width:56px !important; min-height:56px !important; flex:0 0 56px !important; padding:0 !important; }
+}
+</style>
 
 <div class="product_detail_container" module="product_detail">
     <div class="detail_wrapper">
@@ -469,3 +476,34 @@
 
 
 
+
+<script id="selah_single_piece_cart_guard_20260606">
+document.addEventListener("DOMContentLoaded", function() {
+    function productKey() {
+        var match = location.search.match(/[?&]product_no=([^&]+)/);
+        var name = document.querySelector('.d_name');
+        return "selah_cart_once:" + (match ? match[1] : (name ? name.textContent.trim() : location.pathname));
+    }
+    function forceOne() {
+        document.querySelectorAll("input[name*='quantity'], input[id*='quantity'], .quantity_selector_box input").forEach(function(input) {
+            input.value = "1"; input.setAttribute("value", "1"); input.setAttribute("max", "1"); input.setAttribute("readonly", "readonly");
+        });
+    }
+    forceOne();
+    document.addEventListener('click', function(event) {
+        if (event.target.closest('.qtyUp, .up, [onclick*="QuantityUp"], [onclick*="add_shortcut"]')) {
+            event.preventDefault(); event.stopImmediatePropagation(); forceOne(); alert('Only one piece is available per product.'); return false;
+        }
+        var cart = event.target.closest('.btn_light_basket, [onclick*="action_basket"]');
+        if (cart) {
+            forceOne();
+            var key = productKey();
+            if (localStorage.getItem(key) === '1') {
+                event.preventDefault(); event.stopImmediatePropagation(); alert('This item is already in your bag. Only one piece is available.'); return false;
+            }
+            localStorage.setItem(key, '1');
+        }
+    }, true);
+    setInterval(forceOne, 800);
+});
+</script>

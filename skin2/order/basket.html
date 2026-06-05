@@ -123,7 +123,50 @@ document.addEventListener('DOMContentLoaded', function(){
     });
 });
 </script>
-<div class="section path">
+
+<style id="selah_basket_mobile_text_qty_fix_20260606">
+.xans-order-basketpackage .btnDelete { font-size:0 !important; color:transparent !important; }
+.xans-order-basketpackage .btnDelete:before { content:'Remove' !important; font-size:13px !important; color:#9a9d99 !important; }
+.xans-order-basketpackage .description .info,
+.xans-order-basketpackage .description .ec-base-help,
+.xans-order-basketpackage .optionGroup,
+.xans-order-basketpackage .xans-order-basketguide,
+.xans-order-basketpackage .xans-order-basketpriceinfoguide { display:none !important; }
+.xans-order-basketpackage .quantity input { pointer-events:none !important; }
+</style>
+<script id="selah_basket_mobile_text_qty_fix_script_20260606">
+document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.xans-order-basketpackage .btnDelete').forEach(function(a){ a.textContent = 'Remove'; });
+    document.querySelectorAll('.xans-order-basketpackage .quantity .label').forEach(function(el){ el.textContent = 'Quantity'; });
+    document.querySelectorAll('.xans-order-basketpackage .sumPrice .label').forEach(function(el){ el.textContent = 'Total'; });
+    document.querySelectorAll('.xans-order-basketpackage .quantity input').forEach(function(input){ input.value='1'; input.setAttribute('value','1'); input.setAttribute('readonly','readonly'); input.setAttribute('max','1'); });
+});
+</script>
+<style id="selah_basket_label_cleanup_20260606">
+.xans-order-basketpackage .total .title,
+.xans-order-basketpackage .totalSummary__item > .title,
+.xans-order-basketpackage .totalSummary__item .title {
+    font-size:0 !important;
+    color:transparent !important;
+}
+.xans-order-basketpackage .total .title:before {
+    content:'Total' !important;
+    font-size:13px !important;
+    color:#8d918e !important;
+    letter-spacing:.08em !important;
+}
+.xans-order-basketpackage .totalSummary__item:not(.total),
+.xans-order-basketpackage .ec-base-help,
+.xans-order-basketpackage .gInnerMargin,
+.xans-order-basketpackage .refer { display:none !important; }
+</style>
+<script id="selah_basket_label_cleanup_script_20260606">
+document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.xans-order-basketpackage .total .title').forEach(function(el){ el.textContent = 'Total'; });
+    document.querySelectorAll('.xans-order-basketpackage .totalSummary__title').forEach(function(el){ el.textContent = ''; });
+    document.querySelectorAll('.xans-order-basketpackage .ec-base-help, .xans-order-basketpackage .gInnerMargin').forEach(function(el){ el.style.display = 'none'; });
+});
+</script><div class="section path">
     <span>?꾩옱 ?꾩튂</span>
     <ol>
         <li><a href="/">??/a></li>
@@ -1410,3 +1453,4 @@ document.addEventListener('DOMContentLoaded', function(){
         </ul>
     </div>
 </div>
+

@@ -117,6 +117,27 @@ html, body, #selah_container { background:#F4F5F5 !important; }
     .account_actions a { height:60px; font-size:13px; }
 }
 </style>
+<style id="selah_account_mobile_single_line_20260606">
+@media (max-width:720px) {
+    .selah_account_details { width:calc(100vw - 32px) !important; }
+    .account_field {
+        display:grid !important; grid-template-columns:82px minmax(0,1fr) !important; gap:12px !important;
+        align-items:center !important; min-height:64px !important; padding:10px 0 !important;
+    }
+    .account_field label { margin:0 !important; font-size:13px !important; line-height:1.25 !important; white-space:nowrap !important; }
+    .account_field .field_body { min-width:0 !important; width:100% !important; }
+    .account_field input:not([type="checkbox"]):not([type="radio"]), .account_field select, .account_field textarea {
+        min-height:48px !important; height:48px !important; line-height:48px !important; font-size:18px !important;
+    }
+    .account_mobile .field_body {
+        display:grid !important; grid-template-columns:72px minmax(0,1fr) minmax(0,1fr) !important; gap:8px !important; align-items:center !important;
+    }
+    .account_mobile select, .account_mobile input { width:100% !important; min-width:0 !important; }
+    .account_address .field_body { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:8px !important; }
+    .account_address input:first-of-type, .account_address a, .account_address button, .account_address input[type="button"] { grid-column:1 !important; width:100% !important; }
+    .emailCheck .account_help { display:none !important; }
+}
+</style>
 
 <div module="member_edit" class="selah_account_details">
     <!--
@@ -212,6 +233,7 @@ html, body, #selah_container { background:#F4F5F5 !important; }
     }
     function cleanLabels(){
         document.querySelectorAll('.selah_account_details br').forEach(function(br){ br.remove(); });
+        document.querySelectorAll('.account_mobile .field_body').forEach(function(body){ Array.prototype.slice.call(body.childNodes).forEach(function(node){ if(node.nodeType === 3 && /^\\s*-\\s*$/.test(node.nodeValue || '')) node.remove(); }); });
         document.querySelectorAll('.selah_account_details img').forEach(function(img){ if((img.alt||'').indexOf('필수') > -1) img.remove(); });
         document.querySelectorAll('.selah_account_details input[type="button"], .selah_account_details button, .selah_account_details a').forEach(function(el){
             var t = (el.textContent || el.value || '').trim();
@@ -224,3 +246,4 @@ html, body, #selah_container { background:#F4F5F5 !important; }
     document.addEventListener('click', function(e){ if(e.target.closest('.account_submit')) syncPhone(); }, true);
 })();
 </script>
+
