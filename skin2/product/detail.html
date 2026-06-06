@@ -313,7 +313,29 @@
 <style id="selah_detail_mobile_gallery_qty_20260606">
 @media (max-width:768px) {
     .product_detail_container { padding:0 16px 86px !important; }
-    .detail_thumb_strip { display:flex !important; flex-wrap:nowrap !important; gap:8px !important; overflow-x:auto !important; min-height:56px !important; padding:0 !important; }
+    .detail_wrapper {
+        width:100% !important;
+        min-width:0 !important;
+        grid-template-columns:minmax(0, 1fr) !important;
+    }
+    .detail_images_axis,
+    .main_thumb_wrap,
+    .detail_info_sticky {
+        width:100% !important;
+        min-width:0 !important;
+        max-width:100% !important;
+        box-sizing:border-box !important;
+    }
+    .main_thumb_wrap {
+        aspect-ratio:3 / 4 !important;
+        height:auto !important;
+    }
+    .main_thumb_wrap img {
+        width:100% !important;
+        height:100% !important;
+        max-width:100% !important;
+    }
+    .detail_thumb_strip { display:flex !important; width:100% !important; min-width:0 !important; max-width:100% !important; flex-wrap:nowrap !important; gap:8px !important; overflow-x:auto !important; min-height:56px !important; padding:0 !important; }
     .detail_thumb_button { width:56px !important; height:56px !important; min-width:56px !important; min-height:56px !important; flex:0 0 56px !important; padding:0 !important; }
 }
 </style>
