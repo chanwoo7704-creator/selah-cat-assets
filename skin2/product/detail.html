@@ -495,6 +495,91 @@
     });
 </script>
 
+<script id="selah_cart_server_sync_guard_20260606">
+(function() {
+    var nativeGetItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function(key) {
+        if (typeof key === "string" && key.indexOf("selah_cart_once:") === 0) return null;
+        return nativeGetItem.call(this, key);
+    };
+
+    document.addEventListener("DOMContentLoaded", function() {
+        var cartButton = document.querySelector(".btn_light_basket");
+        if (!cartButton) return;
+
+        var productMatch = location.pathname.match(/\/product\/[^/]+\/(\d+)(?:\/|$)/);
+        var queryMatch = location.search.match(/[?&]product_no=(\d+)/);
+        var productNo = queryMatch ? queryMatch[1] : (productMatch ? productMatch[1] : "");
+        var inBag = false;
+        var ready = false;
+        var replaying = false;
+
+        function linkProductNo(href) {
+            try {
+                var url = new URL(href, location.origin);
+                var query = url.searchParams.get("product_no");
+                if (query) return query;
+                var pathMatch = url.pathname.match(/\/product\/[^/]+\/(\d+)(?:\/|$)/);
+                return pathMatch ? pathMatch[1] : "";
+            } catch (error) {
+                return "";
+            }
+        }
+
+        function syncBasket() {
+            return fetch("/order/basket.html?selahCartSync=" + Date.now(), {
+                credentials: "same-origin",
+                cache: "no-store"
+            }).then(function(response) {
+                return response.text();
+            }).then(function(html) {
+                var doc = new DOMParser().parseFromString(html, "text/html");
+                inBag = Array.from(doc.querySelectorAll(".xans-order-basketpackage a[href*='/product/'], .xans-order-basketpackage a[href*='product_no=']")).some(function(link) {
+                    return productNo && linkProductNo(link.getAttribute("href")) === productNo;
+                });
+            }).catch(function() {
+                inBag = false;
+            }).then(function() {
+                ready = true;
+                cartButton.removeAttribute("aria-busy");
+            });
+        }
+
+        cartButton.setAttribute("aria-busy", "true");
+        var basketReady = syncBasket();
+
+        document.addEventListener("click", function(event) {
+            var target = event.target.closest(".btn_light_basket");
+            if (!target || replaying) return;
+
+            if (!ready) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                basketReady.then(function() {
+                    if (inBag) {
+                        alert("This item is already in your bag. Only one piece is available.");
+                        return;
+                    }
+                    inBag = true;
+                    replaying = true;
+                    target.click();
+                    replaying = false;
+                });
+                return;
+            }
+
+            if (inBag) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                alert("This item is already in your bag. Only one piece is available.");
+                return;
+            }
+            inBag = true;
+        }, true);
+    });
+})();
+</script>
+
 
 
 
