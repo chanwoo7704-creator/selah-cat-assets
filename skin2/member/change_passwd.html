@@ -1,39 +1,101 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="path">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li title="현재 위치"><strong>비밀번호 변경</strong></li>
-    </ol>
-</div>
+<style>
+html, body, #wrap, #container, #contents {
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    background:#F4F5F5 !important;
+}
+#header, #footer, .path, .titleArea { display:none !important; }
+.selah_password_change {
+    width:100%;
+    margin:0;
+    padding:0;
+    font-family:'Jost','Noto Sans KR',sans-serif;
+    color:#171819;
+    box-sizing:border-box;
+}
+.selah_password_change fieldset,
+.selah_password_change legend { margin:0; padding:0; border:0; }
+.selah_password_change legend { display:none; }
+.password_hidden { display:none !important; }
+.password_row {
+    display:grid;
+    grid-template-columns:160px minmax(0,1fr);
+    gap:24px;
+    align-items:center;
+    min-height:64px;
+    padding:10px 0;
+    border-bottom:1px solid #D4D8D9;
+    box-sizing:border-box;
+}
+.password_row label {
+    color:#73797B;
+    font-size:13px;
+    font-weight:300;
+    line-height:1.4;
+}
+.password_row input {
+    width:100% !important;
+    height:48px !important;
+    padding:0 2px !important;
+    border:0 !important;
+    border-bottom:1px solid #BBC2C4 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    color:#171819 !important;
+    font-size:18px !important;
+    box-shadow:none !important;
+    box-sizing:border-box !important;
+}
+.password_submit {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:calc(100% - 184px);
+    height:54px;
+    margin:14px 0 0 184px;
+    border:1px solid #171819;
+    background:#171819;
+    color:#F4F5F5;
+    font-size:14px;
+    letter-spacing:0.08em;
+    text-decoration:none;
+    box-sizing:border-box;
+}
+@media (max-width:720px) {
+    .password_row {
+        grid-template-columns:82px minmax(0,1fr);
+        gap:12px;
+    }
+    .password_row label { font-size:13px; }
+    .password_submit {
+        width:100%;
+        height:58px;
+        margin-left:0;
+        font-size:15px;
+    }
+}
+</style>
 
-<div class="titleArea">
-    <h2>비밀번호 변경</h2>
-</div>
-
-<div module="member_changepasswd" class="ec-base-box typeThin">
+<div module="member_changepasswd" class="selah_password_change">
     <!--@css(/css/module/member/change_passwd.css)-->
-    {$form.enc_password}
-    {$form.returnUrl}
-    <div class="change_pw">
-        <h3 class="boxTitle">비밀번호 변경</h3>
-        <p class="info {$display_change_password|display}">
-            회원님의 개인정보를 안전하게 보호하고,<br /> 개인정보 도용으로 인한 피해를 예방하기 위해 {$check_period}일 이상 비밀번호를 <br />
-            변경하지 않은 경우 비밀번호 변경을 권장하고 있습니다.
-        </p>
-        <p class="event {$display_update_event|display}">이벤트 안내 - 비밀번호 변경 시 {$update_event_reward} 지급됩니다.</p>
-        <fieldset>
-            <legend>비밀번호 변경</legend>
-            <dl class="ec-base-desc gSmall">
-                <dt>아이디</dt><dd><strong class="txtEm">{$member_id}</strong></dd>
-                <dt>현재 비밀번호</dt><dd>{$form.passwd}</dd>
-                <dt>새 비밀번호</dt><dd>{$form.new_passwd}<span class="txtInfo gBlank5">{$passwd_type_desc}</span></dd>
-                <dt>새 비밀번호 확인</dt><dd>{$form.new_passwd_confirm}</dd>
-            </dl>
-            <div class="ec-base-button gColumn">
-                <a href="#none" class="btnSubmit sizeM" onclick="{$change_password_action}">비밀번호 변경하기</a>
-                <a href="#none" class="btnNormal sizeM {$display_change_password|display}" onclick="{$after_action}">다음에 변경하기</a>
-            </div>
-        </fieldset>
-    </div>
+    <div class="password_hidden">{$form.enc_password}{$form.returnUrl}</div>
+    <fieldset>
+        <legend>비밀번호 변경</legend>
+        <div class="password_row">
+            <label>현재 비밀번호</label>
+            <div>{$form.passwd}</div>
+        </div>
+        <div class="password_row">
+            <label>새 비밀번호</label>
+            <div>{$form.new_passwd}</div>
+        </div>
+        <div class="password_row">
+            <label>새 비밀번호 확인</label>
+            <div>{$form.new_passwd_confirm}</div>
+        </div>
+        <a href="#none" class="password_submit" onclick="{$change_password_action}">비밀번호 변경 저장</a>
+    </fieldset>
 </div>

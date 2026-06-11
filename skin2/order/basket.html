@@ -93,7 +93,12 @@ html, body, #selah_container { background:#f2f2f0 !important; }
     color:#777b78 !important; text-align:center !important; font-size:14px !important; letter-spacing:.06em !important; background:transparent !important;
 }
 @media (max-width:720px) {
-    .xans-order-basketpackage.section { width:calc(100vw - 28px) !important; padding:44px 0 80px !important; }
+    .xans-order-basketpackage.section {
+        width:calc(100vw - 40px) !important;
+        max-width:100% !important;
+        padding:44px 4px 80px !important;
+        box-sizing:border-box !important;
+    }
     .xans-order-basketpackage.section:before { font-size:18px !important; margin-bottom:34px !important; }
     .xans-order-basketpackage .xans-order-list:before { display:none !important; }
     .xans-order-basketpackage .ec-base-prdInfo { padding:20px 0 !important; }
@@ -104,7 +109,7 @@ html, body, #selah_container { background:#f2f2f0 !important; }
     .xans-order-basketpackage .price li, .xans-order-basketpackage .price strong, .xans-order-basketpackage .sumPrice { font-size:16px !important; }
     .xans-order-basketpackage .sumPrice { grid-column:2 !important; grid-row:auto !important; text-align:left !important; margin-top:12px !important; }
     .xans-order-basketpackage .quantity { font-size:14px !important; }
-    .xans-order-basketpackage .btnDelete { right:0 !important; bottom:20px !important; font-size:13px !important; }
+    .xans-order-basketpackage .btnDelete { right:8px !important; bottom:20px !important; max-width:calc(100% - 16px) !important; font-size:13px !important; }
     .xans-order-totalorder .ec-base-button { flex-direction:column !important; align-items:stretch !important; }
     .xans-order-totalorder .ec-base-button a { width:100% !important; height:58px !important; font-size:13px !important; }
 }
