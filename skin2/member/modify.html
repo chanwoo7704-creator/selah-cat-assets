@@ -100,6 +100,35 @@ html, body, #selah_container { background:#F4F5F5 !important; }
 .account_cancel { background:transparent; color:#171819; }
 .account_leave { grid-column:1 / -1; height:auto !important; margin-top:10px; border:0 !important; color:#8A8F91; font-size:11px !important; text-decoration:underline; }
 .account_help { margin-top:10px; color:#8A8F91; font-size:12px; line-height:1.7; }
+.account_password_module {
+    border-bottom:1px solid #D4D8D9;
+}
+.account_password_module .account_field:last-of-type {
+    border-bottom:0;
+}
+.account_password_hidden {
+    position:absolute !important;
+    width:1px !important;
+    height:1px !important;
+    overflow:hidden !important;
+    opacity:0 !important;
+    pointer-events:none !important;
+}
+.account_password_action {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:calc(100% - 184px);
+    height:50px;
+    margin:14px 0 18px 184px;
+    border:1px solid #171819;
+    background:#171819;
+    color:#F4F5F5;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-decoration:none;
+    box-sizing:border-box;
+}
 @media (max-width:720px) {
     .selah_account_details { width:calc(100vw - 32px) !important; margin-bottom:84px; }
     .selah_account_details h2 { margin-bottom:38px; font-size:20px; }
@@ -115,6 +144,12 @@ html, body, #selah_container { background:#F4F5F5 !important; }
     .account_mobile select, .account_mobile input { width:100% !important; flex:none; }
     .account_actions { grid-template-columns:1fr; }
     .account_actions a { height:60px; font-size:13px; }
+    .account_password_action {
+        width:100%;
+        height:58px;
+        margin:12px 0 20px;
+        font-size:14px;
+    }
 }
 </style>
 <style id="selah_account_mobile_single_line_20260606">
@@ -124,6 +159,7 @@ html, body, #selah_container { background:#F4F5F5 !important; }
         display:grid !important; grid-template-columns:82px minmax(0,1fr) !important; gap:12px !important;
         align-items:center !important; min-height:64px !important; padding:10px 0 !important;
     }
+    .account_field.displaynone { display:none !important; }
     .account_field label { margin:0 !important; font-size:13px !important; line-height:1.25 !important; white-space:nowrap !important; }
     .account_field .field_body { min-width:0 !important; width:100% !important; }
     .account_field input:not([type="checkbox"]):not([type="radio"]), .account_field select, .account_field textarea {
@@ -152,21 +188,22 @@ html, body, #selah_container { background:#F4F5F5 !important; }
             <label>아이디</label>
             <div class="field_body">{$form.member_id}</div>
         </div>
-        <div class="account_field">
-            <label>현재 비밀번호</label>
-            <div class="field_body">{$form.passwd}</div>
-        </div>
-        <div class="account_field {$display_is_none_certification|display}">
-            <label>현재 비밀번호 확인</label>
-            <div class="field_body">{$form.user_passwd_confirm}</div>
-        </div>
-        <div class="account_field {$display_is_certification|display}">
-            <label>새 비밀번호</label>
-            <div class="field_body">{$form.new_passwd}</div>
-        </div>
-        <div class="account_field {$display_is_certification|display}">
-            <label>새 비밀번호 확인</label>
-            <div class="field_body">{$form.new_passwd_confirm}</div>
+        <div module="member_changepasswd" class="account_password_module">
+            <!--@css(/css/module/member/change_passwd.css)-->
+            <div class="account_password_hidden">{$form.enc_password}{$form.returnUrl}</div>
+            <div class="account_field">
+                <label>현재 비밀번호</label>
+                <div class="field_body">{$form.passwd}</div>
+            </div>
+            <div class="account_field">
+                <label>새 비밀번호</label>
+                <div class="field_body">{$form.new_passwd}</div>
+            </div>
+            <div class="account_field">
+                <label>새 비밀번호 확인</label>
+                <div class="field_body">{$form.new_passwd_confirm}</div>
+            </div>
+            <a href="#none" class="account_password_action" onclick="{$change_password_action}">비밀번호 변경 저장</a>
         </div>
         <div class="account_field {$display_name|display}">
             <label>이름</label>

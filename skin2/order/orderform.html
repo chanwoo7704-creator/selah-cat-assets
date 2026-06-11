@@ -27,6 +27,13 @@
         #mCafe24Order .btnSubmit, #mCafe24Order button.btnSubmit, #orderFixItem .btnSubmit { background: #171819 !important; border: 1px solid #171819 !important; color: #F4F5F5 !important; border-radius: 0 !important; font-family: 'Jost', sans-serif !important; letter-spacing: .16em !important; text-transform: uppercase !important; }
         #mCafe24Order a, #mCafe24Order button { border-radius: 0 !important; }
         #mCafe24Order .rightGroup .stickyTop, #mCafe24Order .rightGroup { background: transparent !important; }
+        #mCafe24Order #mBenefit,
+        #mCafe24Order .mBenefit,
+        #mCafe24Order [class*="benefitArea"],
+        #mCafe24Order [id*="mileage"],
+        #mCafe24Order [id*="Mileage"],
+        #mCafe24Order [id*="coupon"],
+        #mCafe24Order [id*="Coupon"] { display: none !important; }
         .selah_pg_policy_notice { max-width: 1180px; margin: 0 auto; padding: 0 32px 40px; box-sizing: border-box; color: #74787A; font-size: 11px; line-height: 1.8; letter-spacing: .03em; }
         .selah_pg_policy_notice strong { color: #141516; font-weight: 400; margin-right: 10px; }
         .selah_pg_policy_notice a { color: #141516; text-decoration: underline; text-underline-offset: 3px; }
@@ -57,7 +64,6 @@
                 <!--@import(/order/ec_orderform/gift.html)-->
             </div>
             <!--@import(/order/ec_orderform/billingNshipping_v2.html)-->
-            <!--@import(/order/ec_orderform/discount.html)-->
             <!--@import(/order/ec_orderform/additionalInput.html)-->
             <!--@import(/order/ec_orderform/paymethod_v2.html)-->
         </div>
@@ -65,7 +71,6 @@
         <div class="rightGroup">
             <div class="stickyTop">
                 <!--@import(/order/ec_orderform/payment_v2.html)-->
-                <!--@import(/order/ec_orderform/benefit.html)-->
             </div>
             <!--@import(/order/ec_orderform/agreement_v2.html)-->
             <div class="agree-msg" id="agreeMsg"><p>주문 내용을 확인하신 후 결제를 진행해 주세요.</p></div>
@@ -93,6 +98,31 @@
             <p class="txt">결제 완료 전 창을 닫지 말아 주세요.</p>
         </div>
     </div>
+    <script>
+    (function () {
+        var hiddenLabels = [
+            '할인/부가결제',
+            '할인 / 부가결제',
+            '적립 혜택',
+            '적립 예정 금액',
+            '총 할인금액',
+            '쿠폰 할인'
+        ];
+
+        function hideUnusedBenefits() {
+            document.querySelectorAll('#mCafe24Order *').forEach(function (el) {
+                if (el.children.length > 2) return;
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                if (!hiddenLabels.some(function (label) { return text === label || text.indexOf(label) === 0; })) return;
+                var target = el.closest('tr, li, .ec-base-fold, .ec-base-box, .totalArea, .benefit, .discount');
+                if (target) target.style.setProperty('display', 'none', 'important');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', hideUnusedBenefits);
+        new MutationObserver(hideUnusedBenefits).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+    </script>
 </body>
 </html>
 
