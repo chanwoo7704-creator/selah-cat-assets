@@ -99,6 +99,64 @@
     }
     .btn_login_secondary_action:hover { background-color: #EAEAE6 !important; }
 
+    .selah_social_login_area {
+        margin: 30px 0 28px !important;
+    }
+    .selah_social_login_divider {
+        display: flex !important;
+        align-items: center !important;
+        gap: 18px !important;
+        margin-bottom: 18px !important;
+        color: #8A8A86 !important;
+        font-family: 'Jost', sans-serif !important;
+        font-size: 10px !important;
+        letter-spacing: 0.14em !important;
+        text-transform: uppercase !important;
+        white-space: nowrap !important;
+    }
+    .selah_social_login_divider::before,
+    .selah_social_login_divider::after {
+        content: "" !important;
+        flex: 1 1 auto !important;
+        height: 1px !important;
+        background: #DCDCD8 !important;
+    }
+    .selah_social_login_buttons {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+    }
+    .selah_social_login_button {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        height: 56px !important;
+        box-sizing: border-box !important;
+        background-repeat: no-repeat !important;
+        background-position: 20px center !important;
+        background-size: 18px 18px !important;
+        font-family: 'Jost', 'Noto Sans KR', sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.08em !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+    }
+    .selah_social_login_button.btnKakao {
+        color: #191919 !important;
+        border: 1px solid #FEE500 !important;
+        background-color: #FEE500 !important;
+        background-image: url("//img.echosting.cafe24.com/skin/skin/member/ico_kakao.svg") !important;
+    }
+    .selah_social_login_button.btnNaver {
+        color: #FFFFFF !important;
+        border: 1px solid #03C75A !important;
+        background-color: #03C75A !important;
+        background-image: url("//img.echosting.cafe24.com/skin/skin/member/ico_naver.svg") !important;
+    }
+    .selah_social_login_button:hover { opacity: 0.82 !important; }
+
     /* ?섎떒 蹂댁“ 硫붾돱 留곹겕 媛먮룄 ?쇱튂 */
     .login_find_link_zone {
         text-align: center !important;
@@ -132,6 +190,14 @@
         }
         .selah_login_final_perfect_container h2 {
             margin-bottom: 46px !important;
+        }
+        .selah_social_login_buttons {
+            grid-template-columns: 1fr !important;
+        }
+        .selah_social_login_button {
+            height: 58px !important;
+            background-position: 22px center !important;
+            font-size: 12px !important;
         }
     }
 </style>
@@ -361,18 +427,25 @@
     <button type="button" class="btn_login_primary_action" id="selah_login_fake_trigger">Log In</button>
     <a href="/order/basket.html" class="btn_login_secondary_action">Guest Order</a>
 
+    <div module="member_login" class="selah_login_module_bridge">
+        <div class="selah_social_login_area">
+            <div class="selah_social_login_divider">Continue with</div>
+            <div class="selah_social_login_buttons">
+                <a href="#none" class="selah_social_login_button btnKakao {$display_kakao|display}" onclick="{$kakao_func_login}">Kakao</a>
+                <a href="#none" class="selah_social_login_button btnNaver {$display_naver|display}" onclick="{$naver_func_login}">Naver</a>
+            </div>
+        </div>
+
+        <div class="selah_absolute_hidden_login_box">
+            {$form.member_id}
+            {$form.member_passwd}
+            <button type="button" onclick="{$action_func_login}" id="selah_real_login_submit">Real Login Trigger</button>
+        </div>
+    </div>
+
     <div class="login_find_link_zone">
         <a href="/member/join.html">Create Account</a>
         <a href="/member/find_id.html">Find ID/PW</a>
-    </div>
-
-    <!-- ?뮕 諛깆뿏???ㅼ젣 ?곗씠??留ㅽ븨 ?섏쭛 ?붿쭊 援ъ뿭 -->
-    <div module="member_login" class="selah_absolute_hidden_login_box">
-        <!-- 移댄럹24 ?쒖젙 ?명뭼 ???섎━癒쇳듃 -->
-        {$form.member_id}
-        {$form.member_passwd}
-        <!-- ?쒖젙 濡쒓렇???쒕툕諛??ㅽ뻾 踰꾪듉 ?ъ???-->
-        <button type="button" onclick="{$action_func_login}" id="selah_real_login_submit">Real Login Trigger</button>
     </div>
 </div>
 
