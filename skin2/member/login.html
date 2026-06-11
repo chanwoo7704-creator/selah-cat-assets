@@ -102,6 +102,23 @@
     .selah_social_login_area {
         margin: 30px 0 28px !important;
     }
+    .selah_login_module_bridge,
+    .selah_login_module_bridge .login,
+    .selah_login_module_bridge fieldset,
+    .selah_login_module_bridge .snsArea,
+    .selah_social_login_area {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+    }
+    .selah_login_module_bridge .login {
+        border: 0 !important;
+        background: transparent !important;
+    }
     .selah_social_login_divider {
         display: flex !important;
         align-items: center !important;
@@ -125,6 +142,15 @@
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
         gap: 8px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+    .selah_social_login_buttons li {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
     }
     .selah_social_login_button {
         display: flex !important;
@@ -428,18 +454,27 @@
     <a href="/order/basket.html" class="btn_login_secondary_action">Guest Order</a>
 
     <div module="member_login" class="selah_login_module_bridge">
-        <div class="selah_social_login_area">
-            <div class="selah_social_login_divider">Continue with</div>
-            <div class="selah_social_login_buttons">
-                <a href="#none" class="selah_social_login_button btnKakao {$display_kakao|display}" onclick="{$kakao_func_login}">Kakao</a>
-                <a href="#none" class="selah_social_login_button btnNaver {$display_naver|display}" onclick="{$naver_func_login}">Naver</a>
-            </div>
-        </div>
-
-        <div class="selah_absolute_hidden_login_box">
-            {$form.member_id}
-            {$form.member_passwd}
-            <button type="button" onclick="{$action_func_login}" id="selah_real_login_submit">Real Login Trigger</button>
+        <!--@css(/css/module/member/260/login.css)-->
+        <div class="login">
+            <fieldset>
+                <legend>Member Login</legend>
+                <div class="selah_absolute_hidden_login_box">
+                    {$form.member_id}
+                    {$form.member_passwd}
+                    <a href="#none" onclick="{$action_func_login}" id="selah_real_login_submit">Real Login Trigger</a>
+                </div>
+                <div class="selah_social_login_area">
+                    <div class="selah_social_login_divider">Continue with</div>
+                    <ul class="selah_social_login_buttons snsArea">
+                        <li class="{$display_kakao|display}">
+                            <a href="#none" class="selah_social_login_button btnKakao" onclick="{$kakao_func_login}">Kakao</a>
+                        </li>
+                        <li class="{$display_naver|display}">
+                            <a href="#none" class="selah_social_login_button btnNaver" onclick="{$naver_func_login}">Naver</a>
+                        </li>
+                    </ul>
+                </div>
+            </fieldset>
         </div>
     </div>
 
