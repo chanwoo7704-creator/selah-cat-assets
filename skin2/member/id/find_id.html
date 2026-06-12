@@ -18,6 +18,10 @@
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.xans-member-findid.ec-base-box.typeThin').forEach(function(form) {
+        form.remove();
+    });
+
     var scope = document.querySelector('.xans-member-findid');
     if (!scope) return;
 
@@ -38,6 +42,30 @@ document.addEventListener('DOMContentLoaded', function() {
     var mobileView = document.getElementById('mobile_view');
     if (emailView) emailView.style.display = 'block';
     if (mobileView) mobileView.style.display = 'none';
+
+    document.addEventListener('click', function(event) {
+        var button = event.target.closest('.selah_find_member .btnSubmit');
+        if (!button) return;
+
+        var customForm = button.closest('.selah_find_member');
+        var visibleName = customForm.querySelector('input[name="name"]');
+        var visibleEmail = customForm.querySelector('input[name="email"]');
+
+        document.querySelectorAll('input[name="name"]').forEach(function(input) {
+            input.value = visibleName ? visibleName.value.trim() : '';
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        document.querySelectorAll('input[name="email"]').forEach(function(input) {
+            input.value = visibleEmail ? visibleEmail.value.trim() : '';
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        document.querySelectorAll('input[name="check_method"]').forEach(function(input) {
+            input.checked = input.value === '2';
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+    }, true);
 });
 </script>
 
