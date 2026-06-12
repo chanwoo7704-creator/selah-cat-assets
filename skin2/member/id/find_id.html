@@ -7,6 +7,37 @@
     </ol>
 </div>
 
+<style>
+    .xans-member-findid .check,
+    .selah_method_row { display:none !important; }
+    .xans-member-findid #mobile_view,
+    .xans-member-findid #mobile_auth_view { display:none !important; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var scope = document.querySelector('.xans-member-findid');
+    if (!scope) return;
+
+    var radios = scope.querySelectorAll('input[type="radio"]');
+    for (var i = 0; i < radios.length; i += 1) {
+        var radio = radios[i];
+        var label = radio.id ? scope.querySelector('label[for="' + radio.id + '"]') : null;
+        var text = label ? label.textContent : (radio.parentElement ? radio.parentElement.textContent : '');
+        if (text.indexOf('이메일') !== -1) {
+            radio.click();
+            radio.checked = true;
+            radio.dispatchEvent(new Event('change', { bubbles: true }));
+            break;
+        }
+    }
+
+    var emailView = document.getElementById('email_view');
+    var mobileView = document.getElementById('mobile_view');
+    if (emailView) emailView.style.display = 'block';
+    if (mobileView) mobileView.style.display = 'none';
+});
+</script>
+
 <div class="titleArea">
     <h2>아이디 찾기</h2>
     <ul>
