@@ -425,7 +425,9 @@
             }
             addUrl(mainImage.getAttribute("src"));
             document.querySelectorAll(".additional_archive_images img").forEach(function(img) {
-                addUrl(img.getAttribute("src") || img.getAttribute("data-src") || img.getAttribute("ec-data-src"));
+                var src = img.getAttribute("src") || img.getAttribute("data-src") || img.getAttribute("ec-data-src");
+                if (!src || /\/product\/(?:tiny|small|medium)\//i.test(src)) return;
+                addUrl(src);
             });
 
             if (urls.length <= 1) {
