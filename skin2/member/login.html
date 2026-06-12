@@ -115,6 +115,10 @@
         padding-right: 0 !important;
         box-sizing: border-box !important;
     }
+
+    .selah_login_final_perfect_container ~ .selah_login_final_perfect_container {
+        display: none !important;
+    }
     .selah_login_module_bridge .login {
         border: 0 !important;
         background: transparent !important;
@@ -197,7 +201,11 @@
         text-align: center !important;
         display: flex !important;
         justify-content: center !important;
+        flex-wrap: wrap !important;
         gap: 34px !important;
+    }
+    .selah_login_final_perfect_container > .login_find_link_zone.login_find_link_zone {
+        gap: 18px 24px !important;
     }
     .login_find_link_zone a {
         font-family: 'Jost', 'Noto Sans KR', sans-serif !important;
@@ -333,7 +341,7 @@
             box-sizing: border-box !important;
         }
         .login_find_link_zone {
-            gap: 70px !important;
+            gap: 18px 24px !important;
             margin-top: 34px !important;
         }
         .myshop_menu_grid {
@@ -449,7 +457,7 @@
             box-sizing: border-box !important;
         }
         .login_find_link_zone {
-            gap: 70px !important;
+            gap: 18px 24px !important;
             margin-top: 34px !important;
         }
         .myshop_menu_grid {
@@ -517,7 +525,8 @@
 
     <div class="login_find_link_zone">
         <a href="/member/join.html">Create Account</a>
-        <a href="/member/find_id.html">Find ID/PW</a>
+        <a href="/member/id/find_id.html">Find ID</a>
+        <a href="/member/passwd/find_passwd_info.html">Find PW</a>
     </div>
 </div>
 
