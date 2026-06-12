@@ -24,6 +24,37 @@
         #mCafe24Order table, #mCafe24Order .ec-base-table { border-color: #D9DDDE !important; background: transparent !important; }
         #mCafe24Order th, #mCafe24Order td, #mCafe24Order p, #mCafe24Order li, #mCafe24Order label, #mCafe24Order span { font-family: 'Jost', 'Noto Sans KR', sans-serif !important; }
         #mCafe24Order input[type='text'], #mCafe24Order input[type='password'], #mCafe24Order input[type='tel'], #mCafe24Order input[type='email'], #mCafe24Order select, #mCafe24Order textarea { background: transparent !important; border: 1px solid #D9DDDE !important; border-radius: 0 !important; color: #141516 !important; box-shadow: none !important; }
+        #mCafe24Order .ec-base-mail {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+            align-items: center !important;
+            gap: 8px !important;
+            width: 100% !important;
+        }
+        #mCafe24Order .ec-base-mail #oemail1,
+        #mCafe24Order .ec-base-mail #oemail2 {
+            height: 36px !important;
+            min-height: 36px !important;
+            line-height: 34px !important;
+        }
+        #mCafe24Order .ec-base-mail #oemail1,
+        #mCafe24Order .ec-base-mail .mailAddress,
+        #mCafe24Order .ec-base-mail .directInput,
+        #mCafe24Order .ec-base-mail #oemail2 {
+            position: static !important;
+            display: block !important;
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+        #mCafe24Order .ec-base-mail #oemail3 { display: none !important; }
+        #mCafe24Order #addr_paymethod2,
+        #mCafe24Order #addr_paymethod3,
+        #mCafe24Order label[for='addr_paymethod2'],
+        #mCafe24Order label[for='addr_paymethod3'],
+        #mCafe24Order #wrappingClone_icash,
+        #mCafe24Order #wrappingClone_tcash { display: none !important; }
         #mCafe24Order .btnSubmit, #mCafe24Order button.btnSubmit, #orderFixItem .btnSubmit { background: #171819 !important; border: 1px solid #171819 !important; color: #F4F5F5 !important; border-radius: 0 !important; font-family: 'Jost', sans-serif !important; letter-spacing: .16em !important; text-transform: uppercase !important; }
         #mCafe24Order a, #mCafe24Order button { border-radius: 0 !important; }
         #mCafe24Order .rightGroup .stickyTop, #mCafe24Order .rightGroup { background: transparent !important; }
@@ -119,8 +150,38 @@
             });
         }
 
-        document.addEventListener('DOMContentLoaded', hideUnusedBenefits);
-        new MutationObserver(hideUnusedBenefits).observe(document.documentElement, { childList: true, subtree: true });
+        function simplifyCheckoutFields() {
+            var domainSelect = document.getElementById('oemail3');
+            if (domainSelect && domainSelect.value !== 'etc') {
+                domainSelect.value = 'etc';
+                domainSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+
+            ['addr_paymethod2', 'addr_paymethod3'].forEach(function (id) {
+                var input = document.getElementById(id);
+                if (!input) return;
+                var option = input.closest('div');
+                if (option) option.style.setProperty('display', 'none', 'important');
+            });
+
+            var selected = document.querySelector("input[name='addr_paymethod']:checked");
+            if (selected && (selected.id === 'addr_paymethod2' || selected.id === 'addr_paymethod3')) {
+                var cash = document.getElementById('addr_paymethod0');
+                if (cash) {
+                    cash.checked = true;
+                    cash.dispatchEvent(new Event('change', { bubbles: true }));
+                    cash.dispatchEvent(new Event('click', { bubbles: true }));
+                }
+            }
+        }
+
+        function tidyCheckout() {
+            hideUnusedBenefits();
+            simplifyCheckoutFields();
+        }
+
+        document.addEventListener('DOMContentLoaded', tidyCheckout);
+        new MutationObserver(tidyCheckout).observe(document.documentElement, { childList: true, subtree: true });
     })();
     </script>
 </body>
