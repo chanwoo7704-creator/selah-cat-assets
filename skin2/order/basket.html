@@ -144,7 +144,31 @@ document.addEventListener('DOMContentLoaded', function(){
     document.querySelectorAll('.xans-order-basketpackage .btnDelete').forEach(function(a){ a.textContent = 'Remove'; });
     document.querySelectorAll('.xans-order-basketpackage .quantity .label').forEach(function(el){ el.textContent = 'Quantity'; });
     document.querySelectorAll('.xans-order-basketpackage .sumPrice .label').forEach(function(el){ el.textContent = 'Total'; });
-    document.querySelectorAll('.xans-order-basketpackage .quantity input').forEach(function(input){ input.value='1'; input.setAttribute('value','1'); input.setAttribute('readonly','readonly'); input.setAttribute('max','1'); });
+    var correctionStarted = false;
+    document.querySelectorAll('.xans-order-basketpackage .quantity input').forEach(function(input){
+        var currentQuantity = parseInt(input.value, 10) || 1;
+        input.value='1';
+        input.setAttribute('value','1');
+        input.setAttribute('readonly','readonly');
+        input.setAttribute('max','1');
+
+        if (currentQuantity <= 1 || correctionStarted) return;
+        var item = input.closest('.ec-base-prdInfo');
+        var modifyButton = item && item.querySelector('.sizeQty, [onclick*="action_modify"]');
+        if (!modifyButton) return;
+
+        correctionStarted = true;
+        document.documentElement.setAttribute('data-selah-quantity-correction', 'pending');
+        setTimeout(function(){ modifyButton.click(); }, 80);
+    });
+
+    document.addEventListener('click', function(event){
+        var checkout = event.target.closest('.xans-order-totalorder a, [onclick*="action_order_all"], [onclick*="action_order_select"]');
+        if (!checkout || document.documentElement.getAttribute('data-selah-quantity-correction') !== 'pending') return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        alert('상품 수량을 1개로 수정하고 있습니다. 잠시 후 다시 결제해 주세요.');
+    }, true);
 });
 </script>
 <style id="selah_basket_label_cleanup_20260606">

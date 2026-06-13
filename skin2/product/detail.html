@@ -500,8 +500,8 @@
     };
 
     document.addEventListener("DOMContentLoaded", function() {
-        var cartButton = document.querySelector(".btn_light_basket");
-        if (!cartButton) return;
+        var actionButtons = document.querySelectorAll(".btn_light_basket, .btn_dark_buy");
+        if (!actionButtons.length) return;
 
         var productMatch = location.pathname.match(/\/product\/[^/]+\/(\d+)(?:\/|$)/);
         var queryMatch = location.search.match(/[?&]product_no=(\d+)/);
@@ -537,23 +537,35 @@
                 inBag = false;
             }).then(function() {
                 ready = true;
-                cartButton.removeAttribute("aria-busy");
+                actionButtons.forEach(function(button) {
+                    button.removeAttribute("aria-busy");
+                });
             });
         }
 
-        cartButton.setAttribute("aria-busy", "true");
+        actionButtons.forEach(function(button) {
+            button.setAttribute("aria-busy", "true");
+        });
         var basketReady = syncBasket();
 
         document.addEventListener("click", function(event) {
-            var target = event.target.closest(".btn_light_basket");
+            var target = event.target.closest(".btn_light_basket, .btn_dark_buy");
             if (!target || replaying) return;
+            var isBuyNow = target.classList.contains("btn_dark_buy");
+
+            function handleExistingItem() {
+                alert("This item is already in your bag. Only one piece is available.");
+                if (isBuyNow) {
+                    location.href = "/order/basket.html?selahSinglePiece=1";
+                }
+            }
 
             if (!ready) {
                 event.preventDefault();
                 event.stopImmediatePropagation();
                 basketReady.then(function() {
                     if (inBag) {
-                        alert("This item is already in your bag. Only one piece is available.");
+                        handleExistingItem();
                         return;
                     }
                     inBag = true;
@@ -567,7 +579,7 @@
             if (inBag) {
                 event.preventDefault();
                 event.stopImmediatePropagation();
-                alert("This item is already in your bag. Only one piece is available.");
+                handleExistingItem();
                 return;
             }
             inBag = true;
