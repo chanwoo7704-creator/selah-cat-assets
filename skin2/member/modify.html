@@ -106,7 +106,7 @@ html, body, #selah_container { background:#F4F5F5 !important; }
 .account_password_frame {
     display:block;
     width:100%;
-    height:300px;
+    height:286px;
     border:0;
     background:transparent;
 }
@@ -125,7 +125,7 @@ html, body, #selah_container { background:#F4F5F5 !important; }
     .account_mobile select, .account_mobile input { width:100% !important; flex:none; }
     .account_actions { grid-template-columns:1fr; }
     .account_actions a { height:60px; font-size:13px; }
-    .account_password_frame { height:340px; }
+    .account_password_frame { height:324px; }
 }
 </style>
 <style id="selah_account_mobile_single_line_20260606">
@@ -245,10 +245,10 @@ html, body, #selah_container { background:#F4F5F5 !important; }
         try {
             var doc = frame.contentDocument;
             if(!doc || !doc.body) return;
-            doc.querySelectorAll('#header, #footer, .path, .titleArea, .boxTitle, .info, .event').forEach(function(el){ el.style.display = 'none'; });
+            doc.querySelectorAll('#selah_nav_wrapper, #selah_util_wrapper, #header, #footer, .selah_legal_footer, .path, .titleArea, .boxTitle, .info, .event').forEach(function(el){ el.style.display = 'none'; });
             var style = doc.createElement('style');
             style.textContent =
-                'html,body,#wrap,#container,#contents{margin:0!important;padding:0!important;width:100%!important;min-width:0!important;background:transparent!important;}' +
+                'html,body,#wrap,#container,#contents,#selah_container,.content_inner{margin:0!important;padding:0!important;width:100%!important;min-width:0!important;min-height:0!important;background:transparent!important;}' +
                 '.xans-member-changepasswd,.change_pw,fieldset{margin:0!important;padding:0!important;border:0!important;background:transparent!important;}' +
                 'legend{display:none!important;}.ec-base-desc{border:0!important;}' +
                 '.ec-base-desc dt,.ec-base-desc dd{box-sizing:border-box!important;min-height:64px!important;padding:10px 0!important;border-bottom:1px solid #D4D8D9!important;}' +

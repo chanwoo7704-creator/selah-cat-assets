@@ -417,14 +417,31 @@
             var mainImage = document.getElementById("selah_detail_gallery_image");
             var thumbStrip = document.getElementById("selah_detail_gallery_thumbs");
             if (!mainWrap || !mainImage || !thumbStrip) return;
+            if (thumbStrip.getAttribute("data-gallery-ready") === "true") return;
+            thumbStrip.setAttribute("data-gallery-ready", "true");
+            thumbStrip.innerHTML = "";
 
             var urls = [];
+            var keys = [];
+            function imageKey(src) {
+                try {
+                    var parsed = new URL(src, location.href);
+                    return parsed.hostname + parsed.pathname;
+                } catch (e) {
+                    return src.split("?")[0].split("#")[0];
+                }
+            }
             function addUrl(src) {
                 if (!src || src.indexOf("{$") !== -1) return;
-                if (urls.indexOf(src) === -1) urls.push(src);
+                var absolute = new URL(src, location.href).href;
+                var key = imageKey(absolute);
+                if (keys.indexOf(key) !== -1) return;
+                keys.push(key);
+                urls.push(absolute);
             }
             addUrl(mainImage.getAttribute("src"));
-            document.querySelectorAll(".additional_archive_images img").forEach(function(img) {
+            var productContainer = mainWrap.closest(".product_detail_container") || document;
+            productContainer.querySelectorAll(".additional_archive_images img").forEach(function(img) {
                 var src = img.getAttribute("src") || img.getAttribute("data-src") || img.getAttribute("ec-data-src");
                 if (!src || /\/product\/(?:tiny|small|medium)\//i.test(src)) return;
                 addUrl(src);

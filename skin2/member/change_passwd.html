@@ -1,13 +1,21 @@
 <!--@layout(/layout/basic/layout.html)-->
 <style>
-html, body, #wrap, #container, #contents {
+html, body, #wrap, #container, #contents, #selah_container, .content_inner {
     width:100% !important;
     min-width:0 !important;
     margin:0 !important;
     padding:0 !important;
     background:#F4F5F5 !important;
 }
-#header, #footer, .path, .titleArea { display:none !important; }
+#selah_nav_wrapper, #selah_util_wrapper, #header, #footer,
+.selah_legal_footer, .path, .titleArea { display:none !important; }
+#selah_container {
+    min-height:0 !important;
+    padding:0 !important;
+}
+.content_inner {
+    max-width:none !important;
+}
 .selah_password_change {
     width:100%;
     margin:0;

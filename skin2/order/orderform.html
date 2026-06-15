@@ -65,6 +65,8 @@
         #mCafe24Order [id*="Mileage"],
         #mCafe24Order [id*="coupon"],
         #mCafe24Order [id*="Coupon"] { display: none !important; }
+        #mCafe24Order ~ #mCafe24Order,
+        .selah_pg_policy_notice ~ .selah_pg_policy_notice { display:none !important; }
         .selah_pg_policy_notice { max-width: 1180px; margin: 0 auto 180px; padding: 0 32px 80px; box-sizing: border-box; color: #74787A; font-size: 11px; line-height: 1.8; letter-spacing: .03em; }
         .selah_pg_policy_notice strong { color: #141516; font-weight: 400; margin-right: 10px; }
         .selah_pg_policy_notice a { color: #141516; text-decoration: underline; text-underline-offset: 3px; }
@@ -176,6 +178,12 @@
         }
 
         function tidyCheckout() {
+            document.querySelectorAll('#mCafe24Order').forEach(function (orderRoot, index) {
+                if (index > 0) orderRoot.remove();
+            });
+            document.querySelectorAll('.selah_pg_policy_notice').forEach(function (notice, index) {
+                if (index > 0) notice.remove();
+            });
             hideUnusedBenefits();
             simplifyCheckoutFields();
         }
