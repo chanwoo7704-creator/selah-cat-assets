@@ -100,16 +100,6 @@ html, body, #selah_container { background:#F4F5F5 !important; }
 .account_cancel { background:transparent; color:#171819; }
 .account_leave { grid-column:1 / -1; height:auto !important; margin-top:10px; border:0 !important; color:#8A8F91; font-size:11px !important; text-decoration:underline; }
 .account_help { margin-top:10px; color:#8A8F91; font-size:12px; line-height:1.7; }
-.account_password_inline {
-    border-bottom:1px solid #D4D8D9;
-}
-.account_password_frame {
-    display:block;
-    width:100%;
-    height:286px;
-    border:0;
-    background:transparent;
-}
 @media (max-width:720px) {
     .selah_account_details { width:calc(100vw - 32px) !important; margin-bottom:84px; }
     .selah_account_details h2 { margin-bottom:38px; font-size:20px; }
@@ -125,7 +115,6 @@ html, body, #selah_container { background:#F4F5F5 !important; }
     .account_mobile select, .account_mobile input { width:100% !important; flex:none; }
     .account_actions { grid-template-columns:1fr; }
     .account_actions a { height:60px; font-size:13px; }
-    .account_password_frame { height:324px; }
 }
 </style>
 <style id="selah_account_mobile_single_line_20260606">
@@ -164,8 +153,21 @@ html, body, #selah_container { background:#F4F5F5 !important; }
             <label>아이디</label>
             <div class="field_body">{$form.member_id}</div>
         </div>
-        <div class="account_password_inline">
-            <iframe class="account_password_frame" src="/member/change_passwd.html?selah_inline=1" title="비밀번호 변경"></iframe>
+        <div class="account_field">
+            <label>현재 비밀번호</label>
+            <div class="field_body">{$form.passwd}</div>
+        </div>
+        <div class="account_field {$display_is_none_certification|display}">
+            <label>비밀번호 확인</label>
+            <div class="field_body">{$form.user_passwd_confirm}<p class="account_help" id="{$pwConfirmMsg_id}"></p></div>
+        </div>
+        <div class="account_field {$display_is_certification|display}">
+            <label>새 비밀번호</label>
+            <div class="field_body">{$form.new_passwd}</div>
+        </div>
+        <div class="account_field {$display_is_certification|display}">
+            <label>새 비밀번호 확인</label>
+            <div class="field_body">{$form.new_passwd_confirm}<p class="account_help" id="{$newPwConfirmMsg_id}"></p></div>
         </div>
         <div class="account_field {$display_name|display}">
             <label>이름</label>
@@ -201,7 +203,7 @@ html, body, #selah_container { background:#F4F5F5 !important; }
         </div>
     </div>
     <div class="account_actions">
-        <a href="#none" class="account_submit" onclick="{$action_func_join}">수정 완료</a>
+        <a href="#none" class="account_submit btnSubmitFix" onclick="{$action_func_join}">수정 완료</a>
         <a href="/myshop/index.html" class="account_cancel">취소</a>
         <a href="#none" class="account_leave" onclick="{$action_func_del}">회원탈퇴</a>
     </div>
@@ -239,40 +241,7 @@ html, body, #selah_container { background:#F4F5F5 !important; }
             if(/[�]/.test(t) && !el.closest('.account_address')) { el.style.display = 'none'; }
         });
     }
-    function stylePasswordFrame(){
-        var frame = document.querySelector('.account_password_frame');
-        if(!frame) return;
-        try {
-            var doc = frame.contentDocument;
-            if(!doc || !doc.body) return;
-            doc.querySelectorAll('#selah_nav_wrapper, #selah_util_wrapper, #header, #footer, .selah_legal_footer, .path, .titleArea, .boxTitle, .info, .event').forEach(function(el){ el.style.display = 'none'; });
-            var style = doc.createElement('style');
-            style.textContent =
-                'html,body,#wrap,#container,#contents,#selah_container,.content_inner{margin:0!important;padding:0!important;width:100%!important;min-width:0!important;min-height:0!important;background:transparent!important;}' +
-                '.xans-member-changepasswd,.change_pw,fieldset{margin:0!important;padding:0!important;border:0!important;background:transparent!important;}' +
-                'legend{display:none!important;}.ec-base-desc{border:0!important;}' +
-                '.ec-base-desc dt,.ec-base-desc dd{box-sizing:border-box!important;min-height:64px!important;padding:10px 0!important;border-bottom:1px solid #D4D8D9!important;}' +
-                '.ec-base-desc dt{width:160px!important;color:#73797B!important;font-size:13px!important;font-weight:300!important;line-height:44px!important;}' +
-                '.ec-base-desc dd{margin-left:184px!important;}' +
-                '.ec-base-desc input{width:100%!important;height:48px!important;border:0!important;border-bottom:1px solid #BBC2C4!important;background:transparent!important;font-size:18px!important;box-sizing:border-box!important;}' +
-                '.ec-base-button{margin:14px 0 0 184px!important;padding:0!important;}' +
-                '.ec-base-button .btnSubmit{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:54px!important;background:#171819!important;color:#fff!important;border:1px solid #171819!important;font-size:14px!important;text-decoration:none!important;}' +
-                '.ec-base-button .btnNormal{display:none!important;}' +
-                '@media(max-width:720px){.ec-base-desc dt{width:82px!important;font-size:13px!important;}.ec-base-desc dd{margin-left:94px!important;}.ec-base-button{margin-left:0!important;}.ec-base-button .btnSubmit{height:58px!important;font-size:15px!important;}}';
-            doc.head.appendChild(style);
-            doc.querySelectorAll('.ec-base-desc dt').forEach(function(dt){
-                var t = (dt.textContent || '').trim();
-                if(t.indexOf('아이디') > -1) dt.parentElement.style.display = 'none';
-            });
-            var submit = doc.querySelector('.btnSubmit');
-            if(submit) submit.textContent = '비밀번호 변경 저장';
-        } catch(e) {}
-    }
     document.addEventListener('DOMContentLoaded', function(){ normalizeAddress(); cleanLabels(); syncPhone(); });
-    document.addEventListener('DOMContentLoaded', function(){
-        var frame = document.querySelector('.account_password_frame');
-        if(frame) frame.addEventListener('load', stylePasswordFrame);
-    });
     document.addEventListener('input', syncPhone, true);
     document.addEventListener('change', syncPhone, true);
     document.addEventListener('click', function(e){ if(e.target.closest('.account_submit')) syncPhone(); }, true);
