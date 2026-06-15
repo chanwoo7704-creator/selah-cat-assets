@@ -993,57 +993,6 @@
 .detail_archive_layout ~ .detail_archive_layout,
 .xans-product-detail ~ .xans-product-detail{display:none!important;}
 </style>
-<style id="selah_order_tracking_action_20260615">
-.xans-myshop-orderhistorylistitem .selah_tracking_action {
-    display:flex !important;
-    align-items:center;
-    justify-content:center;
-    width:100%;
-    min-height:52px;
-    margin-top:8px;
-    border:1px solid #171819 !important;
-    background:transparent !important;
-    color:#171819 !important;
-    font-family:'Jost','Noto Sans KR',sans-serif !important;
-    font-size:13px !important;
-    font-weight:400 !important;
-    letter-spacing:.08em !important;
-    line-height:1.3 !important;
-    text-decoration:none !important;
-    box-sizing:border-box !important;
-}
-.xans-myshop-orderhistorylistitem .selah_tracking_action.displaynone {
-    display:none !important;
-}
-</style>
-<script id="selah_order_tracking_action_script_20260615">
-(function () {
-    function placeTrackingButtons() {
-        document.querySelectorAll('.xans-myshop-orderhistorylistitem .order').forEach(function (order) {
-            var detail = order.querySelector('.btnDetail');
-            var tracking = Array.prototype.find.call(
-                order.querySelectorAll('a'),
-                function (link) { return (link.textContent || '').replace(/\s+/g, '').indexOf('배송조회') > -1; }
-            );
-            if (!detail || !tracking || tracking.classList.contains('selah_tracking_action')) return;
-
-            var originalWrap = tracking.parentElement;
-            tracking.classList.add('selah_tracking_action');
-            if (originalWrap && originalWrap.classList.contains('displaynone')) {
-                tracking.classList.add('displaynone');
-            }
-            detail.insertAdjacentElement('afterend', tracking);
-            if (originalWrap && !originalWrap.children.length) originalWrap.remove();
-        });
-    }
-
-    document.addEventListener('DOMContentLoaded', placeTrackingButtons);
-    new MutationObserver(placeTrackingButtons).observe(document.documentElement, {
-        childList:true,
-        subtree:true
-    });
-})();
-</script>
 </body>
 </html>
 

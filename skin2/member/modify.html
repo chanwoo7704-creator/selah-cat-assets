@@ -154,20 +154,12 @@ html, body, #selah_container { background:#F4F5F5 !important; }
             <div class="field_body">{$form.member_id}</div>
         </div>
         <div class="account_field">
-            <label>현재 비밀번호</label>
+            <label>새 비밀번호</label>
             <div class="field_body">{$form.passwd}</div>
         </div>
         <div class="account_field {$display_is_none_certification|display}">
-            <label>비밀번호 확인</label>
-            <div class="field_body">{$form.user_passwd_confirm}<p class="account_help" id="{$pwConfirmMsg_id}"></p></div>
-        </div>
-        <div class="account_field {$display_is_certification|display}">
-            <label>새 비밀번호</label>
-            <div class="field_body">{$form.new_passwd}</div>
-        </div>
-        <div class="account_field {$display_is_certification|display}">
             <label>새 비밀번호 확인</label>
-            <div class="field_body">{$form.new_passwd_confirm}<p class="account_help" id="{$newPwConfirmMsg_id}"></p></div>
+            <div class="field_body">{$form.user_passwd_confirm}<p class="account_help" id="{$pwConfirmMsg_id}"></p></div>
         </div>
         <div class="account_field {$display_name|display}">
             <label>이름</label>
@@ -211,6 +203,11 @@ html, body, #selah_container { background:#F4F5F5 !important; }
 
 <script>
 (function(){
+    function removeDuplicateAccountForms(){
+        document.querySelectorAll('.selah_account_details').forEach(function(form, index){
+            if(index > 0) form.remove();
+        });
+    }
     function text(el, value){ if(el) el.textContent = value; }
     function normalizeAddress(){
         document.querySelectorAll('.account_address a, .account_address button, .account_address input[type="button"]').forEach(function(btn){
@@ -241,7 +238,8 @@ html, body, #selah_container { background:#F4F5F5 !important; }
             if(/[�]/.test(t) && !el.closest('.account_address')) { el.style.display = 'none'; }
         });
     }
-    document.addEventListener('DOMContentLoaded', function(){ normalizeAddress(); cleanLabels(); syncPhone(); });
+    removeDuplicateAccountForms();
+    document.addEventListener('DOMContentLoaded', function(){ removeDuplicateAccountForms(); normalizeAddress(); cleanLabels(); syncPhone(); });
     document.addEventListener('input', syncPhone, true);
     document.addEventListener('change', syncPhone, true);
     document.addEventListener('click', function(e){ if(e.target.closest('.account_submit')) syncPhone(); }, true);

@@ -1,4 +1,45 @@
 <!--@layout(/layout/basic/layout.html)-->
+<style id="selah_order_detail_responsive_20260615">
+.xans-myshop-orderhistorydetail {
+    width:min(920px, calc(100vw - 48px)) !important;
+    margin:0 auto 90px !important;
+    color:#171819 !important;
+    font-family:'Jost','Noto Sans KR',sans-serif !important;
+    letter-spacing:0 !important;
+}
+.xans-myshop-orderhistorydetail .orderArea { margin:0 !important; padding:34px 0 !important; border-top:1px solid #D4D8D9 !important; }
+.xans-myshop-orderhistorydetail .orderArea .title { margin:0 0 22px !important; padding:0 !important; }
+.xans-myshop-orderhistorydetail .orderArea .title h3 { font-size:13px !important; font-weight:500 !important; letter-spacing:.18em !important; text-transform:uppercase !important; }
+.xans-myshop-orderhistorydetail table { width:100% !important; table-layout:fixed !important; border:0 !important; }
+.xans-myshop-orderhistorydetail th,
+.xans-myshop-orderhistorydetail td {
+    padding:11px 0 !important; border:0 !important; background:transparent !important;
+    font-size:14px !important; line-height:1.7 !important; text-align:left !important;
+}
+.xans-myshop-orderhistorydetail th { width:180px !important; color:#8A8F91 !important; font-weight:300 !important; }
+.xans-myshop-orderhistorydetail .selah_cancel_request {
+    display:inline-flex !important; align-items:center; justify-content:center; min-width:180px;
+    min-height:48px; margin:14px 0 0 !important; padding:0 22px !important;
+    border:1px solid #171819 !important; background:#171819 !important; color:#F4F5F5 !important;
+    font-size:12px !important; letter-spacing:.08em !important; cursor:pointer;
+}
+.xans-myshop-orderhistorydetail .ec-base-button .btnSubmitFix {
+    display:flex !important; align-items:center; justify-content:center; width:100% !important;
+    min-height:56px; background:#171819 !important; color:#F4F5F5 !important;
+}
+@media (max-width:720px) {
+    .xans-myshop-orderhistorydetail { width:calc(100vw - 32px) !important; margin-bottom:84px !important; }
+    .xans-myshop-orderhistorydetail .orderArea { padding:28px 0 !important; }
+    .xans-myshop-orderhistorydetail table,
+    .xans-myshop-orderhistorydetail tbody,
+    .xans-myshop-orderhistorydetail tr,
+    .xans-myshop-orderhistorydetail th,
+    .xans-myshop-orderhistorydetail td { display:block !important; width:100% !important; box-sizing:border-box !important; }
+    .xans-myshop-orderhistorydetail th { padding:9px 0 2px !important; font-size:12px !important; }
+    .xans-myshop-orderhistorydetail td { padding:2px 0 12px !important; font-size:15px !important; overflow-wrap:anywhere !important; }
+    .xans-myshop-orderhistorydetail .selah_cancel_request { width:100%; }
+}
+</style>
 <div class="path">
     <span>현재 위치</span>
     <ol>
@@ -62,7 +103,7 @@
                     <th scope="row">주문처리상태</th>
                     <td>
                         {$order.state}
-                        <button type="submit" class="btnNormal {$cancel_display|display}">주문취소</button>
+                        <button type="submit" class="selah_cancel_request {$cancel_display|display}">주문취소 요청</button>
                     </td>
                 </tr>
                 </tbody>
