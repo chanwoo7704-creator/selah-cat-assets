@@ -982,6 +982,223 @@
     }
 }
 </style>
+
+<style id="selah_order_history_clean_20260616">
+html body .selah_order_list_container {
+    width: min(720px, calc(100vw - 48px)) !important;
+    margin: 0 auto 100px !important;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif !important;
+    color: #171819 !important;
+    letter-spacing: 0 !important;
+}
+html body .selah_order_list_container ~ .selah_order_list_container {
+    display: none !important;
+}
+html body .selah_order_list_container h2 {
+    margin: 0 0 42px !important;
+    text-align: center !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.28em !important;
+    text-transform: uppercase !important;
+}
+html body .selah_order_tabs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    max-width: 360px !important;
+    margin: 0 auto 48px !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+html body .selah_order_tabs li {
+    margin: 0 !important;
+    border: 1px solid #D4D8D9 !important;
+    list-style: none !important;
+}
+html body .selah_order_tabs li + li {
+    border-left: 0 !important;
+}
+html body .selah_order_tabs a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 50px !important;
+    color: #697073 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.06em !important;
+    text-decoration: none !important;
+}
+html body .selah_order_tabs .selected,
+html body .selah_order_tabs [class*="selected"] {
+    border-color: #171819 !important;
+}
+html body .selah_order_tabs .selected a,
+html body .selah_order_tabs [class*="selected"] a {
+    color: #171819 !important;
+}
+html body .selah_history_items {
+    border-top: 1px solid #171819 !important;
+}
+html body .selah_history_items .order {
+    padding: 30px 0 !important;
+    border-bottom: 1px solid #D4D8D9 !important;
+}
+html body .selah_history_items .order_meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px 14px !important;
+    margin-bottom: 18px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+html body .selah_history_items .date {
+    color: #8A8F91 !important;
+}
+html body .selah_history_items .number {
+    color: #171819 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+}
+html body .selah_history_items .order_product {
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    gap: 22px !important;
+    align-items: start !important;
+}
+html body .selah_history_items .thumbnail {
+    display: block !important;
+    width: 92px !important;
+    aspect-ratio: 1 / 1 !important;
+    background: #EEF0F0 !important;
+}
+html body .selah_history_items .thumbnail img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+html body .selah_history_items .description {
+    display: grid !important;
+    gap: 5px !important;
+    align-content: start !important;
+    min-width: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+}
+html body .selah_history_items .product_name {
+    font-size: 16px !important;
+    font-weight: 400 !important;
+}
+html body .selah_history_items .price,
+html body .selah_history_items .quantity {
+    color: #697073 !important;
+}
+html body .selah_history_items .status {
+    margin-top: 8px !important;
+    color: #171819 !important;
+}
+html body .selah_history_items .order_total {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-top: 22px !important;
+    padding: 16px 18px !important;
+    background: #EEF0F0 !important;
+    color: #697073 !important;
+    font-size: 13px !important;
+}
+html body .selah_history_items .order_total strong {
+    color: #171819 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+html body .selah_history_items .order_actions {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 18px !important;
+}
+html body .selah_history_items .order_actions > span {
+    display: block !important;
+}
+html body .selah_history_items .order_action {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    border: 1px solid #171819 !important;
+    background: transparent !important;
+    color: #171819 !important;
+    box-sizing: border-box !important;
+    font-size: 12px !important;
+    letter-spacing: 0.06em !important;
+    text-decoration: none !important;
+}
+html body .selah_history_items .action_primary {
+    background: #171819 !important;
+    color: #F4F5F5 !important;
+}
+html body .selah_history_items .history_empty {
+    padding: 76px 0 !important;
+    border-bottom: 1px solid #D4D8D9 !important;
+    color: #8A8F91 !important;
+    text-align: center !important;
+    font-size: 13px !important;
+}
+html body .selah_order_pages {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    margin-top: 42px !important;
+    font-size: 13px !important;
+}
+html body .selah_order_pages ol {
+    display: flex !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+html body .selah_order_pages img {
+    display: none !important;
+}
+@media (max-width: 720px) {
+    html body .selah_order_list_container {
+        width: calc(100vw - 32px) !important;
+        margin-bottom: 84px !important;
+    }
+    html body .selah_order_list_container h2 {
+        margin-bottom: 30px !important;
+        font-size: 18px !important;
+    }
+    html body .selah_order_tabs {
+        max-width: none !important;
+        margin-bottom: 28px !important;
+    }
+    html body .selah_order_tabs a {
+        min-height: 54px !important;
+        font-size: 11px !important;
+    }
+    html body .selah_history_items .order {
+        padding: 28px 0 !important;
+    }
+    html body .selah_history_items .order_product {
+        grid-template-columns: 82px minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+    html body .selah_history_items .thumbnail {
+        width: 82px !important;
+    }
+    html body .selah_history_items .order_actions {
+        grid-template-columns: 1fr !important;
+    }
+    html body .selah_history_items .order_action {
+        min-height: 54px !important;
+        font-size: 13px !important;
+    }
+}
+</style>
 <style id="selah_duplicate_guard_20260612">
 #selah_nav_wrapper ~ #selah_nav_wrapper,
 #selah_util_wrapper ~ #selah_util_wrapper,

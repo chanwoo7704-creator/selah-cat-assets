@@ -1,146 +1,15 @@
-﻿<!--@layout(/layout/basic/layout.html)-->
-<style id="selah_order_history_style">
-html, body, #selah_container { background:#F4F5F5 !important; }
-.path, .titleArea { display:none !important; }
-.selah_order_list_container {
-    width:min(760px, calc(100vw - 48px));
-    margin:0 auto 96px;
-    font-family:'Jost','Noto Sans KR',sans-serif;
-    color:#171819;
-    letter-spacing:0;
-}
-.selah_order_list_container ~ .selah_order_list_container { display:none !important; }
-.selah_order_list_container h2 {
-    margin:0 0 34px;
-    text-align:center;
-    font-size:16px;
-    font-weight:400;
-    letter-spacing:0.24em;
-    text-transform:uppercase;
-}
-.selah_order_tabs { display:grid; grid-template-columns:1fr 1fr; margin:0 auto 34px; max-width:360px; }
-.selah_order_tabs li { border:1px solid #D4D8D9; list-style:none; }
-.selah_order_tabs li + li { border-left:0; }
-.selah_order_tabs a {
-    display:flex; align-items:center; justify-content:center; min-height:48px;
-    color:#697073; font-size:12px; letter-spacing:.06em; text-decoration:none;
-}
-.selah_order_tabs .selected, .selah_order_tabs [class*="selected"] { border-color:#171819; }
-.selah_order_tabs .selected a, .selah_order_tabs [class*="selected"] a { color:#171819; }
-.selah_order_filter { margin-bottom:38px; }
-.selah_order_filter fieldset { min-width:0 !important; margin:0 !important; padding:0 !important; border:0 !important; }
-.selah_order_filter .period {
-    display:grid !important; width:100% !important;
-    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
-    gap:0 !important; margin:0 0 18px !important; font-size:inherit !important;
-}
-.selah_order_filter .period a {
-    display:flex !important;
-    align-items:center;
-    justify-content:center;
-    height:32px !important;
-    padding:0 !important;
-    border:0 !important;
-    color:#697073;
-    font-size:12px !important;
-    text-decoration:none;
-    cursor:pointer;
-}
-.selah_order_filter .period a.selected { color:#171819; text-decoration:underline; text-underline-offset:6px; }
-.selah_order_filter .grid {
-    display:grid !important; grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 96px !important;
-    gap:12px !important; align-items:end !important;
-}
-.selah_order_filter .ui-datepicker-trigger { display:none !important; }
-.selah_order_filter input[type="text"] {
-    width:100% !important;
-    height:44px !important;
-    margin:0 !important;
-    border:0 !important;
-    border-bottom:1px solid #BBC2C4 !important;
-    background:transparent !important;
-    text-align:center !important;
-    font-family:'Jost',sans-serif !important;
-    font-size:13px !important;
-}
-.selah_order_filter .dash { text-align:center; color:#8A8F91; }
-.selah_order_filter .search_btn {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    height:44px;
-    background:#171819;
-    color:#F4F5F5;
-    font-size:12px;
-    letter-spacing:0.08em;
-}
-.selah_history_items { border-top:1px solid #171819; }
-.selah_history_items .order { padding:28px 0; border-bottom:1px solid #D4D8D9; }
-.selah_history_items .order_meta { display:flex; gap:14px; margin-bottom:18px; font-size:13px; }
-.selah_history_items .date { color:#8A8F91; }
-.selah_history_items .number { color:#171819; text-decoration:underline; text-underline-offset:4px; }
-.selah_history_items .order_product {
-    display:grid; grid-template-columns:92px minmax(0,1fr); gap:22px; align-items:start;
-}
-.selah_history_items .thumbnail { display:block; width:92px; aspect-ratio:1; background:#EEF0F0; }
-.selah_history_items .thumbnail img { display:block; width:100%; height:100%; object-fit:cover; }
-.selah_history_items .description { display:grid; gap:5px; align-content:start; min-width:0; font-size:13px; }
-.selah_history_items .product_name { font-size:16px; font-weight:400; }
-.selah_history_items .price, .selah_history_items .quantity { color:#697073; }
-.selah_history_items .status { margin-top:8px; color:#171819; }
-.selah_history_items .order_total { display:none !important; }
-.selah_history_items .order_actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:22px; }
-.selah_history_items .order_actions > span { display:block; }
-.selah_history_items .order_action {
-    display:flex; align-items:center; justify-content:center; width:100%; min-height:46px;
-    border:1px solid #171819; color:#171819; background:transparent; font-size:12px;
-    letter-spacing:.06em; text-decoration:none; box-sizing:border-box;
-}
-.selah_history_items .action_primary { background:#171819; color:#F4F5F5; }
-.selah_history_items .history_empty { padding:72px 0; text-align:center; color:#8A8F91; border-bottom:1px solid #D4D8D9; }
-.selah_order_pages { display:flex; justify-content:center; gap:14px; margin-top:42px; font-size:13px; }
-.selah_order_pages ol { display:flex; gap:12px; }
-.selah_order_pages img { display:none; }
-@media (max-width:720px) {
-    .selah_order_list_container { width:calc(100vw - 32px) !important; margin-bottom:84px; }
-    .selah_order_list_container h2 { font-size:18px; margin-bottom:30px; }
-    .selah_order_tabs { max-width:none; margin-bottom:26px; }
-    .selah_order_filter .period { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
-    .selah_order_filter .grid { grid-template-columns:1fr !important; }
-    .selah_order_filter .dash { display:none; }
-    .selah_order_filter .search_btn { height:52px; }
-    .selah_order_tabs a { min-height:54px; font-size:11px; }
-    .selah_history_items .order_product { grid-template-columns:82px minmax(0,1fr); gap:16px; }
-    .selah_history_items .thumbnail { width:82px; }
-    .selah_history_items .product_name { font-size:16px; }
-    .selah_history_items .order_actions { grid-template-columns:1fr; }
-    .selah_history_items .order_action { min-height:54px; font-size:13px; }
-}
-</style>
+<!--@layout(/layout/basic/layout.html)-->
 
-<div class="selah_order_list_container">
+<div class="selah_order_list_container" id="selah_order_history_root">
     <h2>Order History</h2>
-    <div module="Myshop_OrderHistoryTab">
+
+    <div module="Myshop_OrderHistoryTab" class="selah_order_tabs_wrap">
         <ul class="selah_order_tabs">
-            <li class="{$tab_class}"><a href="/myshop/order/list.html{$param}">주문 내역 ({$total_orders})</a></li>
-            <li class="{$tab_class_cs}"><a href="/myshop/order/list.html{$param_cs}">취소 / 반품 ({$total_orders_cs})</a></li>
+            <li class="{$tab_class}"><a href="/myshop/order/list.html{$param}">Orders ({$total_orders})</a></li>
+            <li class="{$tab_class_cs}"><a href="/myshop/order/list.html{$param_cs}">Cancel / Return ({$total_orders_cs})</a></li>
         </ul>
     </div>
-    <div module="myshop_orderhistoryhead" class="selah_order_filter">
-        <fieldset>
-            <div class="period">
-                <a data-days="0" class="selected">Today</a>
-                <a data-days="7">1 Week</a>
-                <a data-days="30">1 Month</a>
-                <a data-days="90">3 Months</a>
-                <a data-days="180">6 Months</a>
-            </div>
-            <div class="grid">
-                {$form.start_date}<span class="dash">-</span>{$form.end_date}<a href="#none" class="search_btn" id="selah_order_search_trigger">조회</a>
-            </div>
-            <div style="display:none !important;"><button type="submit" id="order_search_btn">조회</button></div>
-        </fieldset>
-    </div>
+
     <div module="Myshop_OrderHistoryListitem" class="selah_history_items">
         <!--
             $login_url = /member/login.html
@@ -150,6 +19,7 @@ html, body, #selah_container { background:#F4F5F5 !important; }
                 <span class="date">{$order_date}</span>
                 <a href="/myshop/order/detail.html{$param_detail}" class="number">{$order_id}</a>
             </div>
+
             <div class="order_product">
                 <a href="/product/detail.html{$param}" class="thumbnail">
                     <img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" />
@@ -161,10 +31,12 @@ html, body, #selah_container { background:#F4F5F5 !important; }
                     <span class="status">{$status}</span>
                 </div>
             </div>
+
             <div class="order_total {$total_display|display}">
                 <span>Total</span>
                 <strong>{$total_payment_price_front_head}{$total_payment_price_front}{$total_payment_price_front_tail}</strong>
             </div>
+
             <div class="order_actions">
                 <a href="/myshop/order/detail.html{$param_detail}" class="order_action action_primary">상세보기</a>
                 <span class="{$invoice_no_display|display}">
@@ -180,6 +52,7 @@ html, body, #selah_container { background:#F4F5F5 !important; }
                 <span class="date">{$order_date}</span>
                 <a href="/myshop/order/detail.html{$param_detail}" class="number">{$order_id}</a>
             </div>
+
             <div class="order_product">
                 <a href="/product/detail.html{$param}" class="thumbnail">
                     <img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" />
@@ -191,10 +64,12 @@ html, body, #selah_container { background:#F4F5F5 !important; }
                     <span class="status">{$status}</span>
                 </div>
             </div>
+
             <div class="order_total {$total_display|display}">
                 <span>Total</span>
                 <strong>{$total_payment_price_front_head}{$total_payment_price_front}{$total_payment_price_front_tail}</strong>
             </div>
+
             <div class="order_actions">
                 <a href="/myshop/order/detail.html{$param_detail}" class="order_action action_primary">상세보기</a>
                 <span class="{$invoice_no_display|display}">
@@ -204,8 +79,10 @@ html, body, #selah_container { background:#F4F5F5 !important; }
                 <a href="/myshop/order/cancel.html{$param_apply}" class="order_action {$apply_cancel_display|display}">주문취소 요청</a>
             </div>
         </div>
-        <p class="history_empty {$empty_display|display}">주문 내역이 없습니다.</p>
+
+        <p class="history_empty {$empty_display|display}">No order history.</p>
     </div>
+
     <div module="Myshop_OrderHistoryPaging" class="selah_order_pages">
         <a href="{$param_prev}">Prev</a>
         <ol>
@@ -215,51 +92,47 @@ html, body, #selah_container { background:#F4F5F5 !important; }
         <a href="{$param_next}">Next</a>
     </div>
 </div>
-<script>
+
+<script id="selah_order_history_cleanup_20260616">
 (function(){
-    function keepOneOrderHistory(){
-        document.querySelectorAll('.selah_order_list_container').forEach(function(container, index){
-            if(index > 0) container.remove();
-        });
-        document.querySelectorAll('.selah_history_items').forEach(function(group){
-            var seen = {};
-            group.querySelectorAll('.order').forEach(function(order){
-                var no = (order.querySelector('.number') || {}).textContent || '';
-                no = no.replace(/\s+/g, '');
-                if(no && seen[no]) order.remove();
-                if(no) seen[no] = true;
-                var cancelButtons = Array.prototype.slice.call(order.querySelectorAll('.order_action')).filter(function(a){
-                    return (a.textContent || '').replace(/\s+/g, '') === '주문취소요청';
-                });
-                cancelButtons.forEach(function(btn, i){ if(i > 0) btn.remove(); });
+    var cleaning = false;
+
+    function cleanOrderHistory(){
+        if(cleaning) return;
+        cleaning = true;
+        try {
+            document.querySelectorAll('.selah_order_list_container').forEach(function(container, index){
+                if(index > 0) container.remove();
             });
-        });
-    }
-    function setRange(days){
-        var start = document.querySelector('.selah_order_filter input[name*="start"], .selah_order_filter input[id*="start"]');
-        var end = document.querySelector('.selah_order_filter input[name*="end"], .selah_order_filter input[id*="end"]');
-        if(!start || !end) return;
-        var today = new Date();
-        var from = new Date(today);
-        from.setDate(today.getDate() - Number(days || 0));
-        function fmt(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-        start.value = fmt(from); end.value = fmt(today);
-    }
-    document.addEventListener('click', function(e){
-        var period = e.target.closest('.selah_order_filter .period a');
-        if(period){
-            e.preventDefault();
-            document.querySelectorAll('.selah_order_filter .period a').forEach(function(a){ a.classList.remove('selected'); });
-            period.classList.add('selected'); setRange(period.getAttribute('data-days'));
+
+            document.querySelectorAll('.selah_history_items').forEach(function(group){
+                var seenOrders = {};
+                group.querySelectorAll('.order').forEach(function(order){
+                    var number = (order.querySelector('.number') || {}).textContent || '';
+                    number = number.replace(/\s+/g, '');
+                    if(number && seenOrders[number]){
+                        order.remove();
+                        return;
+                    }
+                    if(number) seenOrders[number] = true;
+
+                    var cancelSeen = false;
+                    order.querySelectorAll('.order_action').forEach(function(button){
+                        var label = (button.textContent || '').replace(/\s+/g, '');
+                        if(label === '주문취소요청'){
+                            if(cancelSeen) button.remove();
+                            cancelSeen = true;
+                        }
+                    });
+                });
+            });
+        } finally {
+            cleaning = false;
         }
-        if(e.target.closest('#selah_order_search_trigger')){
-            e.preventDefault();
-            var real = document.querySelector('#order_search_btn, .selah_order_filter button[type="submit"], .selah_order_filter input[type="submit"]');
-            if(real) real.click();
-        }
-    });
-    keepOneOrderHistory();
-    document.addEventListener('DOMContentLoaded', function(){ keepOneOrderHistory(); setRange(0); });
-    new MutationObserver(keepOneOrderHistory).observe(document.documentElement, { childList:true, subtree:true });
+    }
+
+    cleanOrderHistory();
+    document.addEventListener('DOMContentLoaded', cleanOrderHistory);
+    new MutationObserver(cleanOrderHistory).observe(document.documentElement, { childList:true, subtree:true });
 })();
 </script>
