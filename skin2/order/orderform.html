@@ -191,21 +191,11 @@
         document.addEventListener('DOMContentLoaded', tidyCheckout);
         new MutationObserver(tidyCheckout).observe(document.documentElement, { childList: true, subtree: true });
 
-        function hasInvalidQuantity() {
-            var productArea = document.querySelector('#mCafe24Order .leftGroup');
-            if (!productArea) return false;
-            return /(?:^|\s)(?:[2-9]|\d{2,})\s*개(?:\s|$)/.test(
-                (productArea.textContent || '').replace(/\s+/g, ' ')
-            );
-        }
-
-        document.addEventListener('click', function (event) {
-            var paymentButton = event.target.closest('#orderFixItem .btnSubmit, #btn_payment');
-            if (!paymentButton || !hasInvalidQuantity()) return;
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            alert('모든 상품은 1개만 구매할 수 있습니다. 장바구니 수량을 1개로 수정합니다.');
-            location.href = '/order/basket.html?selahSinglePiece=1';
+        document.addEventListener('input', function (event) {
+            var quantityInput = event.target.closest('input[name*="quantity"], input[id*="quantity"], input[name*="qty"], input[id*="qty"]');
+            if (!quantityInput) return;
+            quantityInput.value = '1';
+            quantityInput.setAttribute('value', '1');
         }, true);
     })();
     </script>
