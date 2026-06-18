@@ -102,9 +102,73 @@
     </div>
 </div>
 
+<style id="selah_order_history_force_visible_20260618">
+html body .selah_history_items .order.xans-record- {
+    display: block !important;
+}
+html body .selah_history_items .order.xans-record- .order_actions > span {
+    display: block !important;
+}
+html body .selah_history_items .order.xans-record- .order_action,
+html body .selah_history_items .order.xans-record- .action_primary {
+    display: flex !important;
+}
+</style>
+
 <script id="selah_order_history_cleanup_20260618">
 (function(){
     var cleaning = false;
+
+    function compactText(node){
+        return ((node && node.textContent) || '').replace(/\s+/g, '');
+    }
+
+    function showElement(node, display){
+        if(!node) return;
+        if(node.style) node.style.display = display || '';
+    }
+
+    function hideElement(node){
+        if(!node) return;
+        if(node.style) node.style.display = 'none';
+    }
+
+    function makeDisabled(button, href){
+        if(!button) return;
+        button.href = href || '#none';
+        if(button.removeAttribute) button.removeAttribute('onclick');
+        if(button.setAttribute) button.setAttribute('aria-disabled', 'true');
+        if(button.style){
+            button.style.borderColor = '#D4D8D9';
+            button.style.color = '#9AA0A2';
+            button.style.pointerEvents = 'none';
+        }
+    }
+
+    function ensureAction(order, label, href, disabled){
+        var actions = order.querySelector('.order_actions');
+        if(!actions) return null;
+
+        var targetLabel = label.replace(/\s+/g, '');
+        var button = Array.prototype.find.call(actions.querySelectorAll('.order_action'), function(item){
+            return compactText(item) === targetLabel;
+        });
+
+        if(!button){
+            button = document.createElement('a');
+            button.className = 'order_action';
+            button.textContent = label;
+            actions.appendChild(button);
+        }
+
+        if(button.parentElement && button.parentElement !== actions && button.parentElement.tagName.toLowerCase() === 'span'){
+            showElement(button.parentElement, 'block');
+        }
+        showElement(button, 'flex');
+
+        if(disabled) makeDisabled(button, href);
+        return button;
+    }
 
     function cleanOrderHistory(){
         if(cleaning) return;
@@ -116,24 +180,53 @@
 
             document.querySelectorAll('.selah_history_items').forEach(function(group){
                 var seen = {};
+                var realCount = 0;
+
                 group.querySelectorAll('.order').forEach(function(order){
-                    var number = (order.querySelector('.number') || {}).textContent || '';
-                    number = number.replace(/\s+/g, '');
-                    if(!number) return;
+                    var numberLink = order.querySelector('.number');
+                    var number = compactText(numberLink);
+
+                    if(!number || number.indexOf('{$') !== -1){
+                        hideElement(order);
+                        return;
+                    }
                     if(seen[number]){
                         order.remove();
                         return;
                     }
+
                     seen[number] = true;
+                    realCount += 1;
+                    showElement(order, 'block');
+                    showElement(numberLink);
+
+                    var detailButton = order.querySelector('.action_primary');
+                    var detailHref = (detailButton && detailButton.getAttribute('href')) || (numberLink && numberLink.getAttribute('href')) || '#none';
+                    showElement(detailButton, 'flex');
+
+                    var status = compactText(order.querySelector('.status'));
+                    var isClosed = /취소|반품|교환|환불/.test(status);
 
                     var cancelSeen = false;
                     order.querySelectorAll('.order_action').forEach(function(button){
-                        var label = (button.textContent || '').replace(/\s+/g, '');
+                        var label = compactText(button);
                         if(label === '주문취소요청'){
-                            if(cancelSeen) button.remove();
+                            if(cancelSeen){
+                                button.remove();
+                                return;
+                            }
                             cancelSeen = true;
+                            showElement(button, 'flex');
+                            if(isClosed) makeDisabled(button, detailHref);
                         }
                     });
+
+                    ensureAction(order, '배송조회', detailHref, isClosed);
+                    if(!cancelSeen) ensureAction(order, '주문취소 요청', detailHref, true);
+                });
+
+                group.querySelectorAll('.history_empty').forEach(function(empty){
+                    if(realCount > 0) hideElement(empty);
                 });
             });
         } finally {
@@ -143,5 +236,8 @@
 
     cleanOrderHistory();
     document.addEventListener('DOMContentLoaded', cleanOrderHistory);
+    setTimeout(cleanOrderHistory, 200);
+    setTimeout(cleanOrderHistory, 800);
+    setTimeout(cleanOrderHistory, 1600);
 })();
 </script>
