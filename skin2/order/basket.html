@@ -210,10 +210,35 @@ document.addEventListener('DOMContentLoaded', function(){
 .xans-order-basketpackage .total .title:before {
     content:none !important;
 }
+.xans-order-basketpackage .btnDelete {
+    display:block !important;
+    font-size:12px !important;
+    color:#9a9d99 !important;
+    text-decoration:underline !important;
+    text-underline-offset:4px !important;
+    letter-spacing:.04em !important;
+}
+.xans-order-basketpackage .btnDelete:before {
+    content:'Remove' !important;
+    font-size:12px !important;
+    color:#9a9d99 !important;
+}
+.xans-order-basketpackage .btnDelete:not(:empty) {
+    color:transparent !important;
+    font-size:0 !important;
+}
+.xans-order-basketpackage .btnDelete:not(:empty):before {
+    font-size:12px !important;
+}
 .xans-order-totalorder .ec-base-button > a:not(:first-child) {
     display:none !important;
 }
 @media (max-width:720px) {
+    .xans-order-basketpackage .btnDelete,
+    .xans-order-basketpackage .btnDelete:before,
+    .xans-order-basketpackage .btnDelete:not(:empty):before {
+        font-size:13px !important;
+    }
     .xans-order-totalorder .ec-base-button > a:not(:first-child) {
         display:none !important;
     }
