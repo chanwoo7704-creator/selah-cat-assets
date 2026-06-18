@@ -104,6 +104,10 @@ html body .selah_detail_button {
     text-decoration: none !important;
     box-sizing: border-box !important;
 }
+html body .selah_detail_button_secondary {
+    background: transparent !important;
+    color: #171819 !important;
+}
 @media (max-width: 720px) {
     html body .selah_order_detail {
         width: calc(100vw - 32px) !important;
@@ -210,6 +214,7 @@ html body .selah_detail_button {
     </section>
 
     <div class="selah_detail_actions">
+        <a href="/myshop/order/cancel.html?order_id={$order.order_id}" class="selah_detail_button selah_detail_button_secondary">&#51452;&#47928;&#52712;&#49548; &#50836;&#52397;</a>
         <a href="/myshop/order/list.html{$param_list}" class="selah_detail_button">Order History</a>
     </div>
 </div>
