@@ -1,24 +1,201 @@
 <!--@layout(/layout/basic/layout.html)-->
-<div class="path">
-    <span>현재 위치</span>
-    <ol>
-        <li><a href="/">홈</a></li>
-        <li><a href="/myshop/index.html">마이쇼핑</a></li>
-        <li title="현재 위치"><strong>취소신청</strong></li>
-    </ol>
-</div>
-<div class="titleArea">
-    <h2>취소신청</h2>
-</div>
 
-<div module="Myshop_OrderHistoryApplyCancel">
-    <!--@css(/css/module/myshop/orderHistoryApplyCancel.css)-->
-    <div class="title">
-        <h3>상품정보</h3>
-    </div>
-    <div class="ec-base-table typeList">
+<style id="selah_cancel_request_20260619">
+html body .selah_cancel_request {
+    width: min(920px, calc(100vw - 48px)) !important;
+    margin: 0 auto 96px !important;
+    color: #171819 !important;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif !important;
+    letter-spacing: 0 !important;
+}
+html body .selah_cancel_request h2 {
+    margin: 0 0 54px !important;
+    text-align: center !important;
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    letter-spacing: .34em !important;
+    text-transform: uppercase !important;
+}
+html body .selah_cancel_request .title,
+html body .selah_cancel_request caption,
+html body .selah_cancel_request thead,
+html body .selah_cancel_request colgroup,
+html body .selah_cancel_request .path,
+html body .selah_cancel_request .controlInfo,
+html body .selah_cancel_request .reason_area,
+html body .selah_cancel_request .extra_area,
+html body .selah_cancel_request .refund_area,
+html body .selah_cancel_request .ec-base-help {
+    display: none !important;
+}
+html body .selah_cancel_products {
+    border-top: 1px solid #D4D8D9 !important;
+    padding-top: 30px !important;
+}
+html body .selah_cancel_products table,
+html body .selah_cancel_products tbody,
+html body .selah_cancel_products tr,
+html body .selah_cancel_products td {
+    display: block !important;
+    width: 100% !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+}
+html body .selah_cancel_products tr {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 28px 112px minmax(0, 1fr) auto !important;
+    gap: 20px !important;
+    align-items: center !important;
+    padding: 0 0 30px !important;
+    margin: 0 0 30px !important;
+    border-bottom: 1px solid #D4D8D9 !important;
+}
+html body .selah_cancel_products tr:last-child {
+    margin-bottom: 0 !important;
+}
+html body .selah_cancel_products td:first-child {
+    grid-column: 3 / 5 !important;
+    color: #8A8F91 !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+}
+html body .selah_cancel_products td:nth-child(2) {
+    grid-column: 1 !important;
+    grid-row: 1 / 3 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+html body .selah_cancel_products td:nth-child(3) {
+    grid-column: 2 / 4 !important;
+    grid-row: 1 / 3 !important;
+    display: grid !important;
+    grid-template-columns: 112px minmax(0, 1fr) !important;
+    gap: 20px !important;
+    align-items: center !important;
+}
+html body .selah_cancel_products td:nth-child(4),
+html body .selah_cancel_products td:nth-child(5),
+html body .selah_cancel_products td:nth-child(7) {
+    display: none !important;
+}
+html body .selah_cancel_products td:nth-child(6) {
+    grid-column: 4 !important;
+    grid-row: 1 / 3 !important;
+    text-align: right !important;
+    font-size: 16px !important;
+}
+html body .selah_cancel_products td[colspan] {
+    display: none !important;
+}
+html body .selah_cancel_products input[type="checkbox"] {
+    width: 16px !important;
+    height: 16px !important;
+    accent-color: #171819 !important;
+}
+html body .selah_cancel_products .thumbnail {
+    display: block !important;
+    width: 112px !important;
+    aspect-ratio: 1 !important;
+    overflow: hidden !important;
+    background: #EEF0F0 !important;
+}
+html body .selah_cancel_products .thumbnail img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+html body .selah_cancel_products .product p,
+html body .selah_cancel_products .product .name,
+html body .selah_cancel_products .product a {
+    margin: 0 !important;
+    color: #171819 !important;
+    font-size: 17px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    text-decoration: none !important;
+}
+html body .selah_cancel_products .option,
+html body .selah_cancel_products .free {
+    display: none !important;
+}
+html body .selah_cancel_summary {
+    margin: 30px 0 0 !important;
+    padding: 20px 0 0 !important;
+    border-top: 1px solid #171819 !important;
+    color: #697073 !important;
+    font-size: 13px !important;
+    line-height: 1.8 !important;
+}
+html body .selah_cancel_request .ec-base-button {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-top: 34px !important;
+}
+html body .selah_cancel_request .ec-base-button a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 54px !important;
+    border: 1px solid #171819 !important;
+    background: transparent !important;
+    color: #171819 !important;
+    font-size: 12px !important;
+    letter-spacing: .12em !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+}
+html body .selah_cancel_request .ec-base-button a:first-child {
+    background: #171819 !important;
+    color: #F4F5F5 !important;
+}
+@media (max-width: 720px) {
+    html body .selah_cancel_request {
+        width: calc(100vw - 32px) !important;
+        margin-bottom: 84px !important;
+    }
+    html body .selah_cancel_request h2 {
+        margin-bottom: 38px !important;
+        font-size: 17px !important;
+    }
+    html body .selah_cancel_products tr {
+        grid-template-columns: 28px 86px minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+    html body .selah_cancel_products td:first-child {
+        grid-column: 3 / 4 !important;
+    }
+    html body .selah_cancel_products td:nth-child(3) {
+        grid-column: 2 / 4 !important;
+        grid-template-columns: 86px minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+    html body .selah_cancel_products td:nth-child(6) {
+        grid-column: 3 / 4 !important;
+        grid-row: auto !important;
+        text-align: left !important;
+    }
+    html body .selah_cancel_products .thumbnail {
+        width: 86px !important;
+    }
+    html body .selah_cancel_request .ec-base-button {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+
+<div module="Myshop_OrderHistoryApplyCancel" class="selah_cancel_request">
+    <h2>Cancel Request</h2>
+
+    <div class="selah_cancel_products">
         <table border="1" summary="">
-            <caption>상품정보</caption>
+            <caption>Cancel products</caption>
             <colgroup>
                 <col style="width:150px;" />
                 <col style="width:27px" />
@@ -30,19 +207,19 @@
             </colgroup>
             <thead>
                 <tr>
-                    <th scope="col">주문일자<br />[주문번호]</th>
-                    <th scope="col" colspan="2">상품정보</th>
-                    <th scope="col">수량</th>
-                    <th scope="col">신청수량</th>
-                    <th scope="col">상품구매금액</th>
-                    <th scope="col">주문처리상태</th>
+                    <th scope="col">Order</th>
+                    <th scope="col" colspan="2">Product</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Cancel Quantity</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Status</th>
                 </tr>
             </thead>
             <tbody module="Myshop_products" class="center">
                 <tr>
                     <td {$rowspan} class="{$display_column|display}">
                         {$order_date_ymd}
-                        <p><a href="detail.html{$param_detail}" class="line">[{$order_id}]</a></p>
+                        <p><a href="detail.html{$param_detail}" class="line">{$order_id}</a></p>
                     </td>
                     <td class="{$display_product_column|display}">{$form.checkbox}</td>
                     <td class="{$display_product_column|display} product left top">
@@ -50,44 +227,27 @@
                         <p><strong class="name">{$product_name_link}</strong></p>
                         <div class="option {$option_display|display}">{$option_str}</div>
                         <ul class="option" module="Myshop_optionSet">
-                            <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                            <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
+                            <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
                         </ul>
-                        <p class="free {$card_installment_display|display}">무이자할부 상품</p>
+                        <p class="free {$card_installment_display|display}">Interest-free item</p>
                     </td>
                     <td class="{$display_product_column|display}">{$quantity}</td>
                     <td class="{$display_product_column|display}">
                         <span class="ec-base-qty">{$form.quantity}
-                            <a href="javascript:;" onclick="{$add_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif" alt="수량증가" class="up" /></a>
-                            <a href="javascript:;" onclick="{$out_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif" alt="수량감소" class="down" /></a>
+                            <a href="javascript:;" onclick="{$add_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif" alt="" class="up" /></a>
+                            <a href="javascript:;" onclick="{$out_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif" alt="" class="down" /></a>
                         </span>
-                        <a href="javascript:;" class="btnNormal gBlank5" onclick="{$action_modify}">변경</a>
+                        <a href="javascript:;" class="btnNormal gBlank5" onclick="{$action_modify}">Change</a>
                     </td>
-                    <td class="{$display_product_column|display}">
-                        <strong>{$item_price_raw_front_head}{$item_price_raw_front}{$item_price_raw_front_tail}</strong>
-                        <p class="{$item_price_ref_display|display}">{$item_price_raw_back_head}{$item_price_raw_back}{$item_price_raw_back_tail}</p>
-                    </td>
+                    <td class="{$display_product_column|display}"><strong>{$item_price_raw_front_head}{$item_price_raw_front}{$item_price_raw_front_tail}</strong></td>
                     <td class="{$display_product_column|display} txtEm">{$cur_state}</td>
-                    <td colspan="6" class="{$display_receiver_column|display} left multiDelivery {$lastMultiDelivery}">
-                        <div class="inner">
-                            <span class="address">
-                                <strong>{$r_name}</strong>
-                                <ul class="{$r_addr_display|display}">
-                                    <li><span class="{$r_zipcode_display|display}">[{$r_zipcode}]</span><span>{$r_addr}</span></li>
-                                    <li>{$r_phone1}/{$r_phone2}</li>
-                                </ul>
-                                <ul class="{$pickup_info_display|display}">
-                                    <li>스토어픽업({$store_name})</li>
-                                </ul>
-                            </span>
-                            <span class="waybill">(배송번호 : {$delivery_code})</span>
-                        </div>
-                    </td>
+                    <td colspan="6" class="{$display_receiver_column|display} left multiDelivery {$lastMultiDelivery}"></td>
                 </tr>
                 <tr>
                     <td {$rowspan} class="{$display_column|display}">
                         {$order_date_ymd}
-                        <p><a href="detail.html{$param_detail}" class="line">[{$order_id}]</a></p>
+                        <p><a href="detail.html{$param_detail}" class="line">{$order_id}</a></p>
                     </td>
                     <td class="{$display_product_column|display}">{$form.checkbox}</td>
                     <td class="{$display_product_column|display} product left top">
@@ -95,139 +255,107 @@
                         <p><strong class="name">{$product_name_link}</strong></p>
                         <div class="option {$option_display|display}">{$option_str}</div>
                         <ul class="option" module="Myshop_optionSet">
-                            <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
-                            <li><strong>{$product_name}</strong>{$option_str} ({$qty}개)</li>
+                            <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
+                            <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
                         </ul>
-                        <p class="free {$card_installment_display|display}">무이자할부 상품</p>
+                        <p class="free {$card_installment_display|display}">Interest-free item</p>
                     </td>
                     <td class="{$display_product_column|display}">{$quantity}</td>
                     <td class="{$display_product_column|display}">
                         <span class="ec-base-qty">{$form.quantity}
-                            <a href="javascript:;" onclick="{$add_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif" alt="수량증가" class="up" /></a>
-                            <a href="javascript:;" onclick="{$out_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif" alt="수량감소" class="down" /></a>
+                            <a href="javascript:;" onclick="{$add_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif" alt="" class="up" /></a>
+                            <a href="javascript:;" onclick="{$out_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif" alt="" class="down" /></a>
                         </span>
-                        <a href="javascript:;" class="btnNormal gBlank5" onclick="{$action_modify}">변경</a>
+                        <a href="javascript:;" class="btnNormal gBlank5" onclick="{$action_modify}">Change</a>
                     </td>
-                    <td class="{$display_product_column|display}">
-                        <strong>{$item_price_raw_front_head}{$item_price_raw_front}{$item_price_raw_front_tail}</strong>
-                        <p class="{$item_price_ref_display|display}">{$item_price_raw_back_head}{$item_price_raw_back}{$item_price_raw_back_tail}</p>
-                    </td>
+                    <td class="{$display_product_column|display}"><strong>{$item_price_raw_front_head}{$item_price_raw_front}{$item_price_raw_front_tail}</strong></td>
                     <td class="{$display_product_column|display} txtEm">{$cur_state}</td>
-                    <td colspan="6" class="{$display_receiver_column|display} left multiDelivery {$lastMultiDelivery}">
-                        <div class="inner">
-                            <span class="address">
-                                <strong>{$r_name}</strong>
-                                <ul class="{$r_addr_display|display}">
-                                    <li><span class="{$r_zipcode_display|display}">[{$r_zipcode}]</span><span>{$r_addr}</span></li>
-                                    <li>{$r_phone1}/{$r_phone2}</li>
-                                </ul>
-                                <ul class="{$pickup_info_display|display}">
-                                    <li>스토어픽업({$store_name})</li>
-                                </ul>
-                            </span>
-                            <span class="waybill">(배송번호 : {$delivery_code})</span>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-        <ul class="ec-base-help controlInfo typeBtm">
-            <li class="txtWarn txt11">취소/반품으로 인해 사은품 지급 조건에 미달하는 경우, 사은품은 자동으로 취소 신청됩니다.</li>
-        </ul>
-    </div>
-
-    <div class="title">
-        <h3>취소사유</h3>
-    </div>
-    <div class="ec-base-table typeWrite">
-        <table border="1" summary="">
-            <caption>취소사유</caption>
-            <tbody>
-                <tr>
-                    <th scope="row">사유선택</th>
-                    <td>{$form.reason_select}</td>
-                </tr>
-                <tr>
-                    <th scope="row">상세사유</th>
-                    <td>{$form.reason_detail}</td>
+                    <td colspan="6" class="{$display_receiver_column|display} left multiDelivery {$lastMultiDelivery}"></td>
                 </tr>
             </tbody>
         </table>
     </div>
 
-    <div class="{$cs_add_item_display|display}">
-        <div class="title">
-            <h3>추가 정보</h3>
-        </div>
-        <div class="ec-base-table typeWrite">
-            <table border="1" summary="">
-                <caption>추가 정보</caption>
-                <colgroup>
-                    <col style="width:150px;" />
-                    <col style="width:auto;" />
-                </colgroup>
-                <tbody module="Myshop_Csadd">
-                    <tr>
-                        <th scope="row">{$item_title}</th>
-                        <td>
-                            {$item_value}
-                            <p class="gBlank5">{$guide_content}</p>
-                        </td>
-                    </tr>
-                    <tr>
-                        <th scope="row">{$item_title}</th>
-                        <td>
-                            {$item_value}
-                            <p class="gBlank5">{$guide_content}</p>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="reason_area">
+        {$form.reason_select}
+        {$form.reason_detail}
+    </div>
+
+    <div class="extra_area {$cs_add_item_display|display}">
+        <tbody module="Myshop_Csadd">
+            <tr><td>{$item_value}</td></tr>
+            <tr><td>{$item_value}</td></tr>
+        </tbody>
     </div>
 
     {$form.is_new_cs_form}
-    <div class="ec-base-table typeWrite {$refund_info_display|display}">
-        <div class="title">
-            <h3>환불 정보</h3>
-        </div>
-        <table border="1" summary="">
-            <caption>환불 계좌 정보</caption>
-            <colgroup>
-                <col style="width:150px;" />
-                <col style="width:auto;" />
-            </colgroup>
-            <tbody class="{$refund_notice_display|display}">
-                <tr>
-                    <th scope="row">환불예정금액</th>
-                    <td>환불예정금액은 판매자가 접수처리 완료 후 '주문상세조회'에서 확인할 수 있습니다.</td>
-                </tr>
-                <tr id="{$delivery_fee_notice_id}" class="{$delivery_fee_notice_display|display}">
-                    <th scope="row">배송비 안내</th>
-                    <td>{$cs_info_desc}</td>
-                </tr>
-            </tbody>
-            <tbody class="{$refund_account_display|display}">
-                <tr>
-                    <th scope="row">환불계좌</th>
-                    <td>
-                        <span id="{$id_acc_full_str}" class="{$acc_full_str_display|display}">{$acc_full_str}</span>
-                        <span id="{$id_acc_reg_disp}" class="{$acc_reg_display|display}"><a href="#none" class="btnNormal" onclick="OrderApply.popupAccount('./account.html');">환불계좌등록</a></span>
-                        <span id="{$id_acc_mod_disp}" class="{$acc_mod_display|display}"><a href="#none" class="btnNormal" onclick="OrderApply.popupAccount('./account.html');">환불계좌변경</a></span>
-                    </td>
-                </tr>
-            </tbody>
-            <tbody class="{$product_notice_display|display}">
-                <tr>
-                    <th scope="row">취소 수수료</th>
-                    <td id="{$product_notice_id}"></td>
-                </tr>
-            </tbody>
-        </table>
-        <p class="ec-base-help txtWarn {$refund_account_display|display}">현금환불 발생시 등록된 환불계좌로 환불 처리 됩니다.</p>
+    <div class="refund_area {$refund_info_display|display}">
+        <span class="{$refund_notice_display|display}">{$cs_info_desc}</span>
+        <span class="{$refund_account_display|display}">
+            <span id="{$id_acc_full_str}" class="{$acc_full_str_display|display}">{$acc_full_str}</span>
+            <span id="{$id_acc_reg_disp}" class="{$acc_reg_display|display}"><a href="#none" onclick="OrderApply.popupAccount('./account.html');">Refund account</a></span>
+            <span id="{$id_acc_mod_disp}" class="{$acc_mod_display|display}"><a href="#none" onclick="OrderApply.popupAccount('./account.html');">Change refund account</a></span>
+        </span>
+        <span id="{$product_notice_id}" class="{$product_notice_display|display}"></span>
     </div>
+
+    <p class="selah_cancel_summary">Selected products will be submitted as a cancellation request.</p>
+
     <div class="ec-base-button">
-        <a href="#none" class="btnSubmitFix sizeM" onclick="OrderApply.apply(); return false;">취소신청</a>
-        <a href="/myshop/order/list.html{$back_page_param}" class="btnNormalFix sizeM">이전페이지</a>
+        <a href="#none" class="btnSubmitFix sizeM" onclick="OrderApply.apply(); return false;">Cancel Request</a>
+        <a href="/myshop/order/list.html{$back_page_param}" class="btnNormalFix sizeM">Order History</a>
     </div>
 </div>
+
+<script id="selah_cancel_request_defaults_20260619">
+(function(){
+    function compactText(node){
+        return ((node && node.textContent) || '').replace(/\s+/g, '');
+    }
+
+    function setDefaultReason(){
+        var root = document.querySelector('.selah_cancel_request');
+        if(!root) return;
+
+        root.querySelectorAll('input[type="checkbox"]').forEach(function(input){
+            input.checked = true;
+        });
+
+        root.querySelectorAll('input[type="number"], input[name*="quantity"], input[id*="quantity"]').forEach(function(input){
+            if(!input.value || Number(input.value) < 1) input.value = '1';
+        });
+
+        root.querySelectorAll('select').forEach(function(select){
+            if(!select.value){
+                var option = Array.prototype.slice.call(select.options).filter(function(item){
+                    return item.value && item.value !== '*' && item.value !== '0';
+                })[0];
+                if(option) select.value = option.value;
+            }
+        });
+
+        root.querySelectorAll('textarea').forEach(function(textarea){
+            if(!textarea.value) textarea.value = 'Customer requested cancellation.';
+        });
+
+        var seen = {};
+        root.querySelectorAll('.selah_cancel_products tbody tr').forEach(function(row){
+            var text = compactText(row);
+            if(!text || text.indexOf('{$') !== -1){
+                row.style.display = 'none';
+                return;
+            }
+            if(seen[text]){
+                row.remove();
+                return;
+            }
+            seen[text] = true;
+        });
+    }
+
+    setDefaultReason();
+    document.addEventListener('DOMContentLoaded', setDefaultReason);
+    setTimeout(setDefaultReason, 300);
+    setTimeout(setDefaultReason, 900);
+})();
+</script>
