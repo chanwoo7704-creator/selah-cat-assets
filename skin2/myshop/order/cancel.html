@@ -1,37 +1,56 @@
 <!--@layout(/layout/basic/layout.html)-->
 
-<style id="selah_cancel_request_20260619">
-html body .selah_cancel_request {
-    width: min(920px, calc(100vw - 48px)) !important;
-    margin: 0 auto 96px !important;
+<style id="selah_cancel_request_20260619_v2">
+html body .path,
+html body .titleArea {
+    display: none !important;
+}
+
+html body .selah_cancel_page {
+    width: min(960px, calc(100vw - 64px)) !important;
+    margin: 0 auto 110px !important;
     color: #171819 !important;
     font-family: 'Jost', 'Noto Sans KR', sans-serif !important;
     letter-spacing: 0 !important;
 }
-html body .selah_cancel_request h2 {
-    margin: 0 0 54px !important;
+
+html body .selah_cancel_page *,
+html body .selah_cancel_page *::before,
+html body .selah_cancel_page *::after {
+    box-sizing: border-box !important;
+}
+
+html body .selah_cancel_page h2 {
+    margin: 0 0 58px !important;
     text-align: center !important;
-    font-size: 18px !important;
+    font-size: 19px !important;
     font-weight: 400 !important;
-    letter-spacing: .34em !important;
+    letter-spacing: .32em !important;
     text-transform: uppercase !important;
 }
-html body .selah_cancel_request .title,
-html body .selah_cancel_request caption,
-html body .selah_cancel_request thead,
-html body .selah_cancel_request colgroup,
-html body .selah_cancel_request .path,
-html body .selah_cancel_request .controlInfo,
-html body .selah_cancel_request .reason_area,
-html body .selah_cancel_request .extra_area,
-html body .selah_cancel_request .refund_area,
-html body .selah_cancel_request .ec-base-help {
+
+html body .selah_cancel_module {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body .selah_cancel_module > h3,
+html body .selah_cancel_module .title,
+html body .selah_cancel_module caption,
+html body .selah_cancel_module thead,
+html body .selah_cancel_module colgroup,
+html body .selah_cancel_module .controlInfo,
+html body .selah_cancel_module .reason_area,
+html body .selah_cancel_module .extra_area,
+html body .selah_cancel_module .refund_area,
+html body .selah_cancel_module .ec-base-help {
     display: none !important;
 }
+
 html body .selah_cancel_products {
     border-top: 1px solid #D4D8D9 !important;
-    padding-top: 30px !important;
 }
+
 html body .selah_cancel_products table,
 html body .selah_cancel_products tbody,
 html body .selah_cancel_products tr,
@@ -42,27 +61,32 @@ html body .selah_cancel_products td {
     padding: 0 !important;
     margin: 0 !important;
     background: transparent !important;
-    box-sizing: border-box !important;
 }
+
 html body .selah_cancel_products tr {
-    position: relative !important;
     display: grid !important;
-    grid-template-columns: 28px 112px minmax(0, 1fr) auto !important;
-    gap: 20px !important;
+    grid-template-columns: 24px 118px minmax(0, 1fr) auto !important;
+    column-gap: 22px !important;
+    row-gap: 8px !important;
     align-items: center !important;
-    padding: 0 0 30px !important;
-    margin: 0 0 30px !important;
+    padding: 30px 0 !important;
     border-bottom: 1px solid #D4D8D9 !important;
 }
-html body .selah_cancel_products tr:last-child {
-    margin-bottom: 0 !important;
-}
+
 html body .selah_cancel_products td:first-child {
-    grid-column: 3 / 5 !important;
+    grid-column: 3 / 4 !important;
+    grid-row: 2 !important;
     color: #8A8F91 !important;
     font-size: 13px !important;
-    line-height: 1.6 !important;
+    line-height: 1.55 !important;
 }
+
+html body .selah_cancel_products td:first-child a {
+    color: #171819 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px !important;
+}
+
 html body .selah_cancel_products td:nth-child(2) {
     grid-column: 1 !important;
     grid-row: 1 / 3 !important;
@@ -70,46 +94,53 @@ html body .selah_cancel_products td:nth-child(2) {
     align-items: center !important;
     justify-content: center !important;
 }
+
 html body .selah_cancel_products td:nth-child(3) {
     grid-column: 2 / 4 !important;
-    grid-row: 1 / 3 !important;
+    grid-row: 1 !important;
     display: grid !important;
-    grid-template-columns: 112px minmax(0, 1fr) !important;
-    gap: 20px !important;
+    grid-template-columns: 118px minmax(0, 1fr) !important;
+    gap: 22px !important;
     align-items: center !important;
 }
+
 html body .selah_cancel_products td:nth-child(4),
 html body .selah_cancel_products td:nth-child(5),
-html body .selah_cancel_products td:nth-child(7) {
+html body .selah_cancel_products td:nth-child(7),
+html body .selah_cancel_products td[colspan] {
     display: none !important;
 }
+
 html body .selah_cancel_products td:nth-child(6) {
     grid-column: 4 !important;
     grid-row: 1 / 3 !important;
     text-align: right !important;
-    font-size: 16px !important;
+    font-size: 17px !important;
+    white-space: nowrap !important;
 }
-html body .selah_cancel_products td[colspan] {
-    display: none !important;
-}
+
 html body .selah_cancel_products input[type="checkbox"] {
+    display: block !important;
     width: 16px !important;
     height: 16px !important;
     accent-color: #171819 !important;
 }
+
 html body .selah_cancel_products .thumbnail {
     display: block !important;
-    width: 112px !important;
+    width: 118px !important;
     aspect-ratio: 1 !important;
     overflow: hidden !important;
     background: #EEF0F0 !important;
 }
+
 html body .selah_cancel_products .thumbnail img {
     display: block !important;
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
 }
+
 html body .selah_cancel_products .product p,
 html body .selah_cancel_products .product .name,
 html body .selah_cancel_products .product a {
@@ -120,201 +151,210 @@ html body .selah_cancel_products .product a {
     line-height: 1.5 !important;
     text-decoration: none !important;
 }
+
 html body .selah_cancel_products .option,
 html body .selah_cancel_products .free {
     display: none !important;
 }
-html body .selah_cancel_summary {
+
+html body .selah_cancel_notice {
     margin: 30px 0 0 !important;
-    padding: 20px 0 0 !important;
-    border-top: 1px solid #171819 !important;
     color: #697073 !important;
     font-size: 13px !important;
     line-height: 1.8 !important;
 }
-html body .selah_cancel_request .ec-base-button {
+
+html body .selah_cancel_module .ec-base-button {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 10px !important;
-    margin-top: 34px !important;
+    gap: 12px !important;
+    margin: 38px 0 0 !important;
 }
-html body .selah_cancel_request .ec-base-button a {
+
+html body .selah_cancel_module .ec-base-button a {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    min-height: 54px !important;
+    min-height: 56px !important;
+    width: 100% !important;
     border: 1px solid #171819 !important;
     background: transparent !important;
     color: #171819 !important;
     font-size: 12px !important;
     letter-spacing: .12em !important;
     text-decoration: none !important;
-    box-sizing: border-box !important;
 }
-html body .selah_cancel_request .ec-base-button a:first-child {
+
+html body .selah_cancel_module .ec-base-button a:first-child {
     background: #171819 !important;
     color: #F4F5F5 !important;
 }
+
 @media (max-width: 720px) {
-    html body .selah_cancel_request {
+    html body .selah_cancel_page {
         width: calc(100vw - 32px) !important;
-        margin-bottom: 84px !important;
+        margin-bottom: 92px !important;
     }
-    html body .selah_cancel_request h2 {
-        margin-bottom: 38px !important;
-        font-size: 17px !important;
+
+    html body .selah_cancel_page h2 {
+        margin-bottom: 42px !important;
+        font-size: 18px !important;
+        letter-spacing: .28em !important;
     }
+
     html body .selah_cancel_products tr {
-        grid-template-columns: 28px 86px minmax(0, 1fr) !important;
-        gap: 14px !important;
+        grid-template-columns: 22px 88px minmax(0, 1fr) !important;
+        column-gap: 14px !important;
+        padding: 24px 0 !important;
     }
+
     html body .selah_cancel_products td:first-child {
         grid-column: 3 / 4 !important;
     }
+
     html body .selah_cancel_products td:nth-child(3) {
         grid-column: 2 / 4 !important;
-        grid-template-columns: 86px minmax(0, 1fr) !important;
+        grid-template-columns: 88px minmax(0, 1fr) !important;
         gap: 14px !important;
     }
+
     html body .selah_cancel_products td:nth-child(6) {
         grid-column: 3 / 4 !important;
-        grid-row: auto !important;
+        grid-row: 3 !important;
         text-align: left !important;
+        font-size: 16px !important;
     }
+
     html body .selah_cancel_products .thumbnail {
-        width: 86px !important;
+        width: 88px !important;
     }
-    html body .selah_cancel_request .ec-base-button {
+
+    html body .selah_cancel_module .ec-base-button {
         grid-template-columns: 1fr !important;
     }
 }
 </style>
 
-<div module="Myshop_OrderHistoryApplyCancel" class="selah_cancel_request">
+<div class="selah_cancel_page">
     <h2>Cancel Request</h2>
 
-    <div class="selah_cancel_products">
-        <table border="1" summary="">
-            <caption>Cancel products</caption>
-            <colgroup>
-                <col style="width:150px;" />
-                <col style="width:27px" />
-                <col style="width:auto;" />
-                <col style="width:80px;" />
-                <col style="width:80px;" />
-                <col style="width:110px;" />
-                <col style="width:110px;" />
-            </colgroup>
-            <thead>
-                <tr>
-                    <th scope="col">Order</th>
-                    <th scope="col" colspan="2">Product</th>
-                    <th scope="col">Quantity</th>
-                    <th scope="col">Cancel Quantity</th>
-                    <th scope="col">Price</th>
-                    <th scope="col">Status</th>
-                </tr>
-            </thead>
-            <tbody module="Myshop_products" class="center">
-                <tr>
-                    <td {$rowspan} class="{$display_column|display}">
-                        {$order_date_ymd}
-                        <p><a href="detail.html{$param_detail}" class="line">{$order_id}</a></p>
-                    </td>
-                    <td class="{$display_product_column|display}">{$form.checkbox}</td>
-                    <td class="{$display_product_column|display} product left top">
-                        <span class="thumbnail"><a href="/product/detail.html{$param_product}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></span>
-                        <p><strong class="name">{$product_name_link}</strong></p>
-                        <div class="option {$option_display|display}">{$option_str}</div>
-                        <ul class="option" module="Myshop_optionSet">
-                            <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
-                            <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
-                        </ul>
-                        <p class="free {$card_installment_display|display}">Interest-free item</p>
-                    </td>
-                    <td class="{$display_product_column|display}">{$quantity}</td>
-                    <td class="{$display_product_column|display}">
-                        <span class="ec-base-qty">{$form.quantity}
-                            <a href="javascript:;" onclick="{$add_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif" alt="" class="up" /></a>
-                            <a href="javascript:;" onclick="{$out_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif" alt="" class="down" /></a>
-                        </span>
-                        <a href="javascript:;" class="btnNormal gBlank5" onclick="{$action_modify}">Change</a>
-                    </td>
-                    <td class="{$display_product_column|display}"><strong>{$item_price_raw_front_head}{$item_price_raw_front}{$item_price_raw_front_tail}</strong></td>
-                    <td class="{$display_product_column|display} txtEm">{$cur_state}</td>
-                    <td colspan="6" class="{$display_receiver_column|display} left multiDelivery {$lastMultiDelivery}"></td>
-                </tr>
-                <tr>
-                    <td {$rowspan} class="{$display_column|display}">
-                        {$order_date_ymd}
-                        <p><a href="detail.html{$param_detail}" class="line">{$order_id}</a></p>
-                    </td>
-                    <td class="{$display_product_column|display}">{$form.checkbox}</td>
-                    <td class="{$display_product_column|display} product left top">
-                        <span class="thumbnail"><a href="/product/detail.html{$param_product}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></span>
-                        <p><strong class="name">{$product_name_link}</strong></p>
-                        <div class="option {$option_display|display}">{$option_str}</div>
-                        <ul class="option" module="Myshop_optionSet">
-                            <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
-                            <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
-                        </ul>
-                        <p class="free {$card_installment_display|display}">Interest-free item</p>
-                    </td>
-                    <td class="{$display_product_column|display}">{$quantity}</td>
-                    <td class="{$display_product_column|display}">
-                        <span class="ec-base-qty">{$form.quantity}
-                            <a href="javascript:;" onclick="{$add_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif" alt="" class="up" /></a>
-                            <a href="javascript:;" onclick="{$out_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif" alt="" class="down" /></a>
-                        </span>
-                        <a href="javascript:;" class="btnNormal gBlank5" onclick="{$action_modify}">Change</a>
-                    </td>
-                    <td class="{$display_product_column|display}"><strong>{$item_price_raw_front_head}{$item_price_raw_front}{$item_price_raw_front_tail}</strong></td>
-                    <td class="{$display_product_column|display} txtEm">{$cur_state}</td>
-                    <td colspan="6" class="{$display_receiver_column|display} left multiDelivery {$lastMultiDelivery}"></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+    <div module="Myshop_OrderHistoryApplyCancel" class="selah_cancel_module">
+        <div class="selah_cancel_products">
+            <table border="1" summary="">
+                <caption>Cancel products</caption>
+                <colgroup>
+                    <col style="width:150px;" />
+                    <col style="width:27px" />
+                    <col style="width:auto;" />
+                    <col style="width:80px;" />
+                    <col style="width:80px;" />
+                    <col style="width:110px;" />
+                    <col style="width:110px;" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th scope="col">Order</th>
+                        <th scope="col" colspan="2">Product</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Cancel Quantity</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody module="Myshop_products" class="center">
+                    <tr>
+                        <td {$rowspan} class="{$display_column|display}">
+                            {$order_date_ymd}
+                            <p><a href="detail.html{$param_detail}" class="line">{$order_id}</a></p>
+                        </td>
+                        <td class="{$display_product_column|display}">{$form.checkbox}</td>
+                        <td class="{$display_product_column|display} product left top">
+                            <span class="thumbnail"><a href="/product/detail.html{$param_product}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></span>
+                            <p><strong class="name">{$product_name_link}</strong></p>
+                            <div class="option {$option_display|display}">{$option_str}</div>
+                            <ul class="option" module="Myshop_optionSet">
+                                <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
+                                <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
+                            </ul>
+                            <p class="free {$card_installment_display|display}">Interest-free item</p>
+                        </td>
+                        <td class="{$display_product_column|display}">{$quantity}</td>
+                        <td class="{$display_product_column|display}">
+                            <span class="ec-base-qty">{$form.quantity}
+                                <a href="javascript:;" onclick="{$add_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif" alt="" class="up" /></a>
+                                <a href="javascript:;" onclick="{$out_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif" alt="" class="down" /></a>
+                            </span>
+                            <a href="javascript:;" class="btnNormal gBlank5" onclick="{$action_modify}">Change</a>
+                        </td>
+                        <td class="{$display_product_column|display}"><strong>{$item_price_raw_front_head}{$item_price_raw_front}{$item_price_raw_front_tail}</strong></td>
+                        <td class="{$display_product_column|display} txtEm">{$cur_state}</td>
+                        <td colspan="6" class="{$display_receiver_column|display} left multiDelivery {$lastMultiDelivery}"></td>
+                    </tr>
+                    <tr>
+                        <td {$rowspan} class="{$display_column|display}">
+                            {$order_date_ymd}
+                            <p><a href="detail.html{$param_detail}" class="line">{$order_id}</a></p>
+                        </td>
+                        <td class="{$display_product_column|display}">{$form.checkbox}</td>
+                        <td class="{$display_product_column|display} product left top">
+                            <span class="thumbnail"><a href="/product/detail.html{$param_product}"><img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" /></a></span>
+                            <p><strong class="name">{$product_name_link}</strong></p>
+                            <div class="option {$option_display|display}">{$option_str}</div>
+                            <ul class="option" module="Myshop_optionSet">
+                                <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
+                                <li><strong>{$product_name}</strong>{$option_str} ({$qty})</li>
+                            </ul>
+                            <p class="free {$card_installment_display|display}">Interest-free item</p>
+                        </td>
+                        <td class="{$display_product_column|display}">{$quantity}</td>
+                        <td class="{$display_product_column|display}">
+                            <span class="ec-base-qty">{$form.quantity}
+                                <a href="javascript:;" onclick="{$add_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_up.gif" alt="" class="up" /></a>
+                                <a href="javascript:;" onclick="{$out_shortcut}"><img src="//img.echosting.cafe24.com/skin/base/common/btn_quantity_down.gif" alt="" class="down" /></a>
+                            </span>
+                            <a href="javascript:;" class="btnNormal gBlank5" onclick="{$action_modify}">Change</a>
+                        </td>
+                        <td class="{$display_product_column|display}"><strong>{$item_price_raw_front_head}{$item_price_raw_front}{$item_price_raw_front_tail}</strong></td>
+                        <td class="{$display_product_column|display} txtEm">{$cur_state}</td>
+                        <td colspan="6" class="{$display_receiver_column|display} left multiDelivery {$lastMultiDelivery}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-    <div class="reason_area">
-        {$form.reason_select}
-        {$form.reason_detail}
-    </div>
+        <div class="reason_area">
+            {$form.reason_select}
+            {$form.reason_detail}
+        </div>
 
-    <div class="extra_area {$cs_add_item_display|display}">
-        <tbody module="Myshop_Csadd">
-            <tr><td>{$item_value}</td></tr>
-            <tr><td>{$item_value}</td></tr>
-        </tbody>
-    </div>
+        {$form.is_new_cs_form}
+        <div class="refund_area {$refund_info_display|display}">
+            <span class="{$refund_notice_display|display}">{$cs_info_desc}</span>
+            <span class="{$refund_account_display|display}">
+                <span id="{$id_acc_full_str}" class="{$acc_full_str_display|display}">{$acc_full_str}</span>
+                <span id="{$id_acc_reg_disp}" class="{$acc_reg_display|display}"><a href="#none" onclick="OrderApply.popupAccount('./account.html');">Refund account</a></span>
+                <span id="{$id_acc_mod_disp}" class="{$acc_mod_display|display}"><a href="#none" onclick="OrderApply.popupAccount('./account.html');">Change refund account</a></span>
+            </span>
+            <span id="{$product_notice_id}" class="{$product_notice_display|display}"></span>
+        </div>
 
-    {$form.is_new_cs_form}
-    <div class="refund_area {$refund_info_display|display}">
-        <span class="{$refund_notice_display|display}">{$cs_info_desc}</span>
-        <span class="{$refund_account_display|display}">
-            <span id="{$id_acc_full_str}" class="{$acc_full_str_display|display}">{$acc_full_str}</span>
-            <span id="{$id_acc_reg_disp}" class="{$acc_reg_display|display}"><a href="#none" onclick="OrderApply.popupAccount('./account.html');">Refund account</a></span>
-            <span id="{$id_acc_mod_disp}" class="{$acc_mod_display|display}"><a href="#none" onclick="OrderApply.popupAccount('./account.html');">Change refund account</a></span>
-        </span>
-        <span id="{$product_notice_id}" class="{$product_notice_display|display}"></span>
-    </div>
+        <p class="selah_cancel_notice">Selected products will be submitted as a cancellation request.</p>
 
-    <p class="selah_cancel_summary">Selected products will be submitted as a cancellation request.</p>
-
-    <div class="ec-base-button">
-        <a href="#none" class="btnSubmitFix sizeM" onclick="OrderApply.apply(); return false;">Cancel Request</a>
-        <a href="/myshop/order/list.html{$back_page_param}" class="btnNormalFix sizeM">Order History</a>
+        <div class="ec-base-button">
+            <a href="#none" class="btnSubmitFix sizeM" onclick="OrderApply.apply(); return false;">Cancel Request</a>
+            <a href="/myshop/order/list.html{$back_page_param}" class="btnNormalFix sizeM">Order History</a>
+        </div>
     </div>
 </div>
 
-<script id="selah_cancel_request_defaults_20260619">
+<script id="selah_cancel_request_defaults_20260619_v2">
 (function(){
     function compactText(node){
         return ((node && node.textContent) || '').replace(/\s+/g, '');
     }
 
     function setDefaultReason(){
-        var root = document.querySelector('.selah_cancel_request');
+        var root = document.querySelector('.selah_cancel_page');
         if(!root) return;
 
         root.querySelectorAll('input[type="checkbox"]').forEach(function(input){
@@ -322,7 +362,7 @@ html body .selah_cancel_request .ec-base-button a:first-child {
         });
 
         root.querySelectorAll('input[type="number"], input[name*="quantity"], input[id*="quantity"]').forEach(function(input){
-            if(!input.value || Number(input.value) < 1) input.value = '1';
+            input.value = '1';
         });
 
         root.querySelectorAll('select').forEach(function(select){
