@@ -25,61 +25,120 @@
         </fieldset>
     </div>
 
-    <div module="myshop_orderhistorylist" class="selah_history_items">
+    <div module="Myshop_OrderHistoryListitem" class="selah_history_items">
         <!--
             $login_url = /member/login.html
         -->
-        <table border="1" summary="">
-            <thead>
-                <tr>
-                    <th scope="col">Date / No.</th>
-                    <th scope="col">Product</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Action</th>
-                </tr>
-            </thead>
-            <tbody class="center {$list_display|display}">
-                <tr class="order">
-                    <td class="order_meta">
-                        <span class="date">{$order_date}</span>
-                        <a href="/myshop/order/detail.html?order_id={$order_id}" class="number">{$order_id}</a>
-                    </td>
-                    <td class="order_product_text">{$product_name}</td>
-                    <td class="status">{$order_status}</td>
-                    <td class="order_actions">
-                        <a href="/myshop/order/detail.html?order_id={$order_id}" class="order_action action_primary">&#49345;&#49464;&#48372;&#44592;</a>
-                        <a href="/myshop/order/detail.html?order_id={$order_id}" class="order_action">&#48176;&#49569;&#51312;&#54924;</a>
-                        <a href="/myshop/order/cancel.html?order_id={$order_id}" class="order_action">&#51452;&#47928;&#52712;&#49548; &#50836;&#52397;</a>
-                    </td>
-                </tr>
-            </tbody>
-            <tbody class="empty {$empty_display|display}">
-                <tr>
-                    <td colspan="4" class="history_empty">No order history.</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="order {$list_display|display}">
+            <div class="order_meta">
+                <span class="date">{$order_date}</span>
+                <a href="/myshop/order/detail.html{$param_detail}" class="number">{$order_id}</a>
+            </div>
+            <div class="order_product">
+                <a href="/product/detail.html{$param}" class="thumbnail">
+                    <img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" />
+                </a>
+                <div class="description">
+                    <strong class="product_name">{$product_name_link}</strong>
+                    <span class="price">{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</span>
+                    <span class="quantity">Quantity {$quantity}</span>
+                    <span class="status">{$status}</span>
+                </div>
+            </div>
+            <div class="order_total {$total_display|display}">
+                <span>Total</span>
+                <strong>{$total_payment_price_front_head}{$total_payment_price_front}{$total_payment_price_front_tail}</strong>
+            </div>
+            <div class="order_actions">
+                <a href="/myshop/order/detail.html{$param_detail}" class="order_action action_primary">&#49345;&#49464;&#48372;&#44592;</a>
+                <span class="{$invoice_no_display|display}">
+                    <a href="#none" class="order_action" onclick="{$shipping_trace_popup}">&#48176;&#49569;&#51312;&#54924;</a>
+                </span>
+                <a href="#none" class="order_action {$direct_cancel_display|display}" onclick="{$action_direct_cancel}">&#51452;&#47928;&#52712;&#49548; &#50836;&#52397;</a>
+                <a href="/myshop/order/cancel.html{$param_apply}" class="order_action {$apply_cancel_display|display}">&#51452;&#47928;&#52712;&#49548; &#50836;&#52397;</a>
+            </div>
+        </div>
+
+        <div class="order {$list_display|display}">
+            <div class="order_meta">
+                <span class="date">{$order_date}</span>
+                <a href="/myshop/order/detail.html{$param_detail}" class="number">{$order_id}</a>
+            </div>
+            <div class="order_product">
+                <a href="/product/detail.html{$param}" class="thumbnail">
+                    <img src="{$product_image}" onerror="this.src='//img.echosting.cafe24.com/thumb/img_product_small.gif';" alt="" />
+                </a>
+                <div class="description">
+                    <strong class="product_name">{$product_name_link}</strong>
+                    <span class="price">{$product_price_front_head}{$product_price_front}{$product_price_front_tail}</span>
+                    <span class="quantity">Quantity {$quantity}</span>
+                    <span class="status">{$status}</span>
+                </div>
+            </div>
+            <div class="order_total {$total_display|display}">
+                <span>Total</span>
+                <strong>{$total_payment_price_front_head}{$total_payment_price_front}{$total_payment_price_front_tail}</strong>
+            </div>
+            <div class="order_actions">
+                <a href="/myshop/order/detail.html{$param_detail}" class="order_action action_primary">&#49345;&#49464;&#48372;&#44592;</a>
+                <span class="{$invoice_no_display|display}">
+                    <a href="#none" class="order_action" onclick="{$shipping_trace_popup}">&#48176;&#49569;&#51312;&#54924;</a>
+                </span>
+                <a href="#none" class="order_action {$direct_cancel_display|display}" onclick="{$action_direct_cancel}">&#51452;&#47928;&#52712;&#49548; &#50836;&#52397;</a>
+                <a href="/myshop/order/cancel.html{$param_apply}" class="order_action {$apply_cancel_display|display}">&#51452;&#47928;&#52712;&#49548; &#50836;&#52397;</a>
+            </div>
+        </div>
+
+        <p class="history_empty {$empty_display|display}">No order history.</p>
     </div>
 
-    <div module="myshop_orderhistorypreview" class="selah_order_pages">
+    <div module="Myshop_OrderHistoryPaging" class="selah_order_pages">
         <a href="{$param_prev}">Prev</a>
-        <ol><li><a href="{$param_class}" class="{$param_this}">{$param_page}</a></li></ol>
+        <ol>
+            <li><a href="{$param_page}" class="{$param_class}">{$num}</a></li>
+            <li><a href="{$param_page}" class="{$param_class}">{$num}</a></li>
+        </ol>
         <a href="{$param_next}">Next</a>
     </div>
 </div>
 
 <script id="selah_order_history_cleanup_20260618">
 (function(){
+    var cleaning = false;
+
     function cleanOrderHistory(){
-        document.querySelectorAll('.selah_order_list_container').forEach(function(container, index){
-            if(index > 0) container.remove();
-        });
-        document.querySelectorAll('.selah_history_items .order').forEach(function(order){
-            var number = (order.querySelector('.number') || {}).textContent || '';
-            if(!number.replace(/\s+/g, '')) {
-                order.classList.add('displaynone');
-            }
-        });
+        if(cleaning) return;
+        cleaning = true;
+        try {
+            document.querySelectorAll('.selah_order_list_container').forEach(function(container, index){
+                if(index > 0) container.remove();
+            });
+
+            document.querySelectorAll('.selah_history_items').forEach(function(group){
+                var seen = {};
+                group.querySelectorAll('.order').forEach(function(order){
+                    var number = (order.querySelector('.number') || {}).textContent || '';
+                    number = number.replace(/\s+/g, '');
+                    if(!number) return;
+                    if(seen[number]){
+                        order.remove();
+                        return;
+                    }
+                    seen[number] = true;
+
+                    var cancelSeen = false;
+                    order.querySelectorAll('.order_action').forEach(function(button){
+                        var label = (button.textContent || '').replace(/\s+/g, '');
+                        if(label === '주문취소요청'){
+                            if(cancelSeen) button.remove();
+                            cancelSeen = true;
+                        }
+                    });
+                });
+            });
+        } finally {
+            cleaning = false;
+        }
     }
 
     cleanOrderHistory();
