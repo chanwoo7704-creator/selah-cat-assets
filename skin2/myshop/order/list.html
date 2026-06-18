@@ -17,12 +17,11 @@
                 <a data-days="7">1 Week</a>
                 <a data-days="30">1 Month</a>
                 <a data-days="90">3 Months</a>
-                <a data-days="180" class="selected">6 Months</a>
+                <a data-days="180">6 Months</a>
             </div>
             <div class="grid">
-                {$form.start_date}<span class="dash">-</span>{$form.end_date}<a href="#none" class="search_btn" id="selah_order_search_trigger">Search</a>
+                {$form.start_date}<span class="dash">-</span>{$form.end_date}<button type="submit" id="order_search_btn">Search</button>
             </div>
-            <div class="native_search"><button type="submit" id="order_search_btn">Search</button></div>
         </fieldset>
     </div>
 
@@ -48,9 +47,9 @@
                     <td class="order_product_text">{$product_name}</td>
                     <td class="status">{$order_status}</td>
                     <td class="order_actions">
-                        <a href="/myshop/order/detail.html?order_id={$order_id}" class="order_action action_primary">상세보기</a>
-                        <a href="/myshop/order/detail.html?order_id={$order_id}" class="order_action">배송조회</a>
-                        <a href="/myshop/order/cancel.html?order_id={$order_id}" class="order_action">주문취소 요청</a>
+                        <a href="/myshop/order/detail.html?order_id={$order_id}" class="order_action action_primary">&#49345;&#49464;&#48372;&#44592;</a>
+                        <a href="/myshop/order/detail.html?order_id={$order_id}" class="order_action">&#48176;&#49569;&#51312;&#54924;</a>
+                        <a href="/myshop/order/cancel.html?order_id={$order_id}" class="order_action">&#51452;&#47928;&#52712;&#49548; &#50836;&#52397;</a>
                     </td>
                 </tr>
             </tbody>
@@ -63,88 +62,27 @@
     </div>
 
     <div module="myshop_orderhistorypreview" class="selah_order_pages">
-        <a href="{$param_first}">Prev</a>
-        <a href="{$param_prev}">‹</a>
+        <a href="{$param_prev}">Prev</a>
         <ol><li><a href="{$param_class}" class="{$param_this}">{$param_page}</a></li></ol>
-        <a href="{$param_next}">›</a>
-        <a href="{$param_last}">Next</a>
+        <a href="{$param_next}">Next</a>
     </div>
 </div>
 
-<script id="selah_order_history_cleanup_20260616">
+<script id="selah_order_history_cleanup_20260618">
 (function(){
-    function setOrderRange(days){
-        var start = document.querySelector('.selah_order_filter input[name*="start"], .selah_order_filter input[id*="start"]');
-        var end = document.querySelector('.selah_order_filter input[name*="end"], .selah_order_filter input[id*="end"]');
-        if(!start || !end) return false;
-
-        var today = new Date();
-        var from = new Date(today);
-        from.setDate(today.getDate() - Number(days || 0));
-
-        function fmt(date){
-            return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
-        }
-
-        start.value = fmt(from);
-        end.value = fmt(today);
-        start.setAttribute('value', start.value);
-        end.setAttribute('value', end.value);
-        return true;
-    }
-
     function cleanOrderHistory(){
         document.querySelectorAll('.selah_order_list_container').forEach(function(container, index){
             if(index > 0) container.remove();
         });
-
-        var seen = {};
         document.querySelectorAll('.selah_history_items .order').forEach(function(order){
             var number = (order.querySelector('.number') || {}).textContent || '';
-            number = number.replace(/\s+/g, '');
-            if(number && seen[number]){
-                order.remove();
-                return;
+            if(!number.replace(/\s+/g, '')) {
+                order.classList.add('displaynone');
             }
-            if(number) seen[number] = true;
         });
     }
-
-    function autoSearchRecentOrders(){
-        if(/[?&]selahHistoryLoaded=1/.test(location.search)) return;
-        var hasVisibleOrder = Array.prototype.some.call(document.querySelectorAll('.selah_history_items .order'), function(order){
-            return getComputedStyle(order).display !== 'none' && !order.closest('.displaynone');
-        });
-        if(hasVisibleOrder || !setOrderRange(180)) return;
-
-        var realSearch = document.querySelector('#order_search_btn, .selah_order_filter button[type="submit"], .selah_order_filter input[type="submit"]');
-        if(realSearch){
-            realSearch.click();
-            return;
-        }
-        location.href = location.pathname + '?selahHistoryLoaded=1';
-    }
-
-    document.addEventListener('click', function(event){
-        var period = event.target.closest('.selah_order_filter .period a');
-        if(period){
-            event.preventDefault();
-            document.querySelectorAll('.selah_order_filter .period a').forEach(function(link){ link.classList.remove('selected'); });
-            period.classList.add('selected');
-            setOrderRange(period.getAttribute('data-days'));
-        }
-        if(event.target.closest('#selah_order_search_trigger')){
-            event.preventDefault();
-            var realSearch = document.querySelector('#order_search_btn, .selah_order_filter button[type="submit"], .selah_order_filter input[type="submit"]');
-            if(realSearch) realSearch.click();
-        }
-    });
 
     cleanOrderHistory();
-    document.addEventListener('DOMContentLoaded', function(){
-        setOrderRange(180);
-        cleanOrderHistory();
-        setTimeout(autoSearchRecentOrders, 180);
-    });
+    document.addEventListener('DOMContentLoaded', cleanOrderHistory);
 })();
 </script>
