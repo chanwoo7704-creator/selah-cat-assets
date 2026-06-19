@@ -77,6 +77,36 @@
         color: var(--ink-deep);
         border-bottom-color: var(--ink-deep);
     }
+
+    .selah_cat {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 156px;
+        max-width: 34vw;
+        z-index: 20;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(-220px, 0, 0);
+        transition: opacity 900ms ease;
+        mix-blend-mode: multiply;
+        filter: saturate(0.9) contrast(0.98);
+    }
+
+    .selah_cat.is-visible {
+        opacity: 0.92;
+    }
+
+    .selah_cat.is-flipped {
+        transform: translate3d(var(--cat-x, -220px), var(--cat-y, 0), 0) scaleX(-1);
+    }
+
+    .selah_cat video {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: transparent;
+    }
 @media (max-width: 880px) {
         .selah_home_slider {
             min-height: calc(100svh - 92px);
@@ -106,6 +136,11 @@
             flex-wrap: wrap;
             gap: 14px 22px;
             margin-top: 38px;
+        }
+
+        .selah_cat {
+            width: 126px;
+            max-width: 32vw;
         }
     }
     @media (max-width: 390px) {
@@ -166,6 +201,10 @@
 
 </section>
 
+<div class="selah_cat" aria-hidden="true">
+    <video muted playsinline preload="metadata"></video>
+</div>
+
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         var slides = Array.prototype.slice.call(document.querySelectorAll(".selah_slide"));
@@ -177,6 +216,128 @@
             current = (current + 1) % slides.length;
             slides[current].classList.add("is-active");
         }, 4200);
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var cat = document.querySelector(".selah_cat");
+        var video = cat && cat.querySelector("video");
+        if (!cat || !video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        var base = "https://raw.githubusercontent.com/chanwoo7704-creator/codex-archive/main/assets/cat/";
+        var clips = {
+            walk: base + "cat_walk.mp4",
+            sniff: base + "cat_sniff.mp4",
+            look: base + "cat_look.mp4",
+            tail: base + "cat_tail.mp4",
+            run: base + "cat_run.mp4"
+        };
+        var calm = ["walk", "sniff", "look", "tail"];
+        var busy = false;
+        var raf = 0;
+
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        function wait(ms) {
+            return new Promise(function(resolve) {
+                window.setTimeout(resolve, ms);
+            });
+        }
+
+        function playClip(name) {
+            return new Promise(function(resolve) {
+                var done = false;
+                function finish() {
+                    if (done) return;
+                    done = true;
+                    video.removeEventListener("ended", finish);
+                    resolve();
+                }
+
+                video.src = clips[name];
+                video.currentTime = 0;
+                video.loop = false;
+                video.addEventListener("ended", finish);
+                video.play().catch(finish);
+                window.setTimeout(finish, 5200);
+            });
+        }
+
+        function startLoop(name) {
+            video.src = clips[name];
+            video.currentTime = 0;
+            video.loop = true;
+            video.play().catch(function() {});
+        }
+
+        function move(fromX, toX, y, duration, flipped) {
+            return new Promise(function(resolve) {
+                var start = performance.now();
+                cat.classList.toggle("is-flipped", flipped);
+                cat.classList.add("is-visible");
+
+                function frame(now) {
+                    var p = Math.min(1, (now - start) / duration);
+                    var eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+                    var x = fromX + (toX - fromX) * eased;
+                    cat.style.setProperty("--cat-x", x + "px");
+                    cat.style.setProperty("--cat-y", y + "px");
+                    if (flipped) {
+                        cat.style.transform = "translate3d(" + x + "px," + y + "px,0) scaleX(-1)";
+                    } else {
+                        cat.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+                    }
+                    if (p < 1) {
+                        raf = requestAnimationFrame(frame);
+                    } else {
+                        resolve();
+                    }
+                }
+
+                cancelAnimationFrame(raf);
+                raf = requestAnimationFrame(frame);
+            });
+        }
+
+        async function appear() {
+            if (busy || document.hidden) return;
+            busy = true;
+
+            var vw = window.innerWidth;
+            var vh = window.innerHeight;
+            var size = cat.getBoundingClientRect().width || 150;
+            var fromLeft = Math.random() > 0.5;
+            var y = Math.min(vh - size - 28, Math.max(110, random(vh * 0.18, vh * 0.68)));
+            var startX = fromLeft ? -size - 30 : vw + 30;
+            var stopX = fromLeft ? random(vw * 0.12, vw * 0.38) : random(vw * 0.54, vw * 0.78);
+            var exitX = fromLeft ? vw + 40 : -size - 40;
+            var flipped = !fromLeft;
+
+            startLoop("walk");
+            await move(startX, stopX, y, random(3600, 5200), flipped);
+            video.loop = false;
+            await playClip(calm[Math.floor(Math.random() * calm.length)]);
+            await wait(random(400, 1100));
+            startLoop(Math.random() > 0.72 ? "run" : "walk");
+            await move(stopX, exitX, y + random(-16, 18), random(2200, 3600), flipped);
+            video.loop = false;
+            cat.classList.remove("is-visible");
+            await wait(1000);
+            busy = false;
+        }
+
+        function schedule() {
+            var delay = random(28000, 78000);
+            window.setTimeout(function() {
+                appear().finally(schedule);
+            }, delay);
+        }
+
+        window.setTimeout(appear, 3800);
+        schedule();
     });
 </script>
 
