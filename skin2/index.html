@@ -225,13 +225,14 @@
         var video = cat && cat.querySelector("video");
         if (!cat || !video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        var base = "https://raw.githubusercontent.com/chanwoo7704-creator/codex-archive/main/assets/cat/";
+        var cafeBase = "https://ecimg.cafe24img.com/pg2962b98984998074/tebaharchive/web/upload/selah/cat/";
+        var githubBase = "https://raw.githubusercontent.com/chanwoo7704-creator/codex-archive/main/assets/cat/";
         var clips = {
-            walk: base + "cat_walk.mp4",
-            sniff: base + "cat_sniff.mp4",
-            look: base + "cat_look.mp4",
-            tail: base + "cat_tail.mp4",
-            run: base + "cat_run.mp4"
+            walk: [cafeBase + "cat_walk.mp4", githubBase + "cat_walk.mp4"],
+            sniff: [cafeBase + "cat_sniff.mp4", githubBase + "cat_sniff.mp4"],
+            look: [cafeBase + "cat_look.mp4", githubBase + "cat_look.mp4"],
+            tail: [cafeBase + "cat_tail.mp4", githubBase + "cat_tail.mp4"],
+            run: [cafeBase + "cat_run.mp4", githubBase + "cat_run.mp4"]
         };
         var calm = ["walk", "sniff", "look", "tail"];
         var busy = false;
@@ -247,30 +248,75 @@
             });
         }
 
-        function playClip(name) {
+        function setClip(name, loop) {
             return new Promise(function(resolve) {
+                var sources = clips[name].slice();
                 var done = false;
-                function finish() {
-                    if (done) return;
-                    done = true;
-                    video.removeEventListener("ended", finish);
-                    resolve();
+
+                function cleanup() {
+                    video.removeEventListener("canplay", ready);
+                    video.removeEventListener("loadeddata", ready);
+                    video.removeEventListener("error", fail);
                 }
 
-                video.src = clips[name];
-                video.currentTime = 0;
-                video.loop = false;
-                video.addEventListener("ended", finish);
-                video.play().catch(finish);
-                window.setTimeout(finish, 5200);
+                function ready() {
+                    if (done) return;
+                    done = true;
+                    cleanup();
+                    video.loop = loop;
+                    video.play().then(function() {
+                        resolve(true);
+                    }).catch(function() {
+                        resolve(false);
+                    });
+                }
+
+                function fail() {
+                    cleanup();
+                    if (sources.length) {
+                        loadNext();
+                    } else {
+                        resolve(false);
+                    }
+                }
+
+                function loadNext() {
+                    done = false;
+                    video.removeAttribute("src");
+                    video.load();
+                    video.src = sources.shift();
+                    video.currentTime = 0;
+                    video.addEventListener("canplay", ready);
+                    video.addEventListener("loadeddata", ready);
+                    video.addEventListener("error", fail);
+                    video.load();
+                    window.setTimeout(function() {
+                        if (!done && video.readyState < 2) fail();
+                    }, 3200);
+                }
+
+                loadNext();
             });
         }
 
-        function startLoop(name) {
-            video.src = clips[name];
-            video.currentTime = 0;
-            video.loop = true;
-            video.play().catch(function() {});
+        function playClip(name) {
+            return new Promise(function(resolve) {
+                setClip(name, false).then(function(ok) {
+                    if (!ok) {
+                        resolve(false);
+                        return;
+                    }
+                    var done = false;
+                    function finish() {
+                        if (done) return;
+                        done = true;
+                        video.removeEventListener("ended", finish);
+                        resolve(true);
+                    }
+                    video.addEventListener("ended", finish);
+                    window.setTimeout(finish, 5200);
+                });
+            });
         }
 
         function move(fromX, toX, y, duration, flipped) {
@@ -316,12 +362,19 @@
             var exitX = fromLeft ? vw + 40 : -size - 40;
             var flipped = !fromLeft;
 
-            startLoop("walk");
+            if (!await setClip("walk", true)) {
+                busy = false;
+                return;
+            }
             await move(startX, stopX, y, random(3600, 5200), flipped);
             video.loop = false;
             await playClip(calm[Math.floor(Math.random() * calm.length)]);
             await wait(random(400, 1100));
-            startLoop(Math.random() > 0.72 ? "run" : "walk");
+            if (!await setClip(Math.random() > 0.72 ? "run" : "walk", true)) {
+                cat.classList.remove("is-visible");
+                busy = false;
+                return;
+            }
             await move(stopX, exitX, y + random(-16, 18), random(2200, 3600), flipped);
             video.loop = false;
             cat.classList.remove("is-visible");
